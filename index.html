@@ -1,0 +1,3699 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" style="margin:0;padding:0;width:100%;height:100%;background-color:#040a16;color:#e2e8f0;">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>全球戰爭指揮部：好友生日紀念完全版</title>
+  <style>
+    /* 純原生零依賴 CSS：在 iPhone Safari、Google 協作平台、Netlify 與離線環境皆 0 秒深色呈現 */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #040a16;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* 黑曜石星艦雷達背景 */
+    .bg-cmd {
+      background-color: #040a16;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.24), transparent 44%),
+        radial-gradient(circle at 86% 84%, rgba(99, 102, 241, 0.20), transparent 42%),
+        linear-gradient(180deg, #040a16 0%, #07142b 58%, #020617 100%);
+    }
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* 表單元素 */
+    button, input, select, textarea { font-family: inherit; touch-action: manipulation; }
+    input, select, textarea {
+      color: #f8fafc;
+      background-color: #061022;
+      border: 1px solid rgba(100, 116, 139, 0.72);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    select {
+      padding-right: 26px;
+      background-image: linear-gradient(45deg, transparent 50%, #94a3b8 50%), linear-gradient(135deg, #94a3b8 50%, transparent 50%);
+      background-position: calc(100% - 14px) center, calc(100% - 9px) center;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.28);
+    }
+    input[type="checkbox"] {
+      -webkit-appearance: checkbox;
+      appearance: checkbox;
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      accent-color: #14b8a6;
+      flex-shrink: 0;
+    }
+
+    /* 戰術按鈕 */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      border-radius: 10px;
+      padding: 8px 12px;
+      min-height: 36px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f1f5f9;
+      background-color: #162540;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      transition: transform 0.12s ease, filter 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.16); border-color: rgba(125, 211, 252, 0.68); }
+    .btn:active:not(:disabled) { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; box-shadow: none; }
+    .btn-sm { padding: 5px 9px; min-height: 32px; font-size: 11px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: rgba(125, 211, 252, 0.55); color: #fff; }
+    .btn-emerald { background: linear-gradient(135deg, #059669, #0d9488); border-color: rgba(110, 231, 183, 0.55); color: #fff; }
+    .btn-amber { background: linear-gradient(135deg, #d97706, #ea580c); border-color: rgba(253, 186, 116, 0.55); color: #fff; }
+    .btn-rose { background: linear-gradient(135deg, #be123c, #dc2626); border-color: rgba(253, 164, 175, 0.55); color: #fff; }
+    .btn-pink { background: linear-gradient(135deg, #a21caf, #db2777); border-color: rgba(240, 171, 252, 0.55); color: #fff; }
+    .btn-indigo { background: linear-gradient(135deg, #4338ca, #2563eb); border-color: rgba(165, 180, 252, 0.55); color: #fff; }
+    .btn-teal { background: linear-gradient(135deg, #0f766e, #0e7490); border-color: rgba(94, 234, 212, 0.55); color: #fff; }
+
+    /* 卡片、標籤與色彩 */
+    .card {
+      background-color: rgba(10, 21, 41, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background-color: #0e1d36;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .c-muted { color: #94a3b8; }
+    .c-cyan { color: #67e8f9; }
+    .c-emerald { color: #6ee7b7; }
+    .c-amber { color: #fcd34d; }
+    .c-rose { color: #fda4af; }
+    .c-teal { color: #5eead4; }
+    .c-pink { color: #f0abfc; }
+    .c-indigo { color: #a5b4fc; }
+
+    /* 排版工具 */
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .row-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 9px; }
+    @media (max-width: 520px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    /* 獨立觸控捲動容器 */
+    .scroll-y {
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      overscroll-behavior: contain;
+    }
+    .scroll-y::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scroll-y::-webkit-scrollbar-track { background: rgba(7, 15, 31, 0.65); }
+    .scroll-y::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.45); border-radius: 999px; }
+
+    /* 全螢幕覆蓋層 */
+    .screen {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .login-scroll {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 12px;
+    }
+    @media (min-height: 700px) and (min-width: 820px) {
+      .login-scroll { align-items: center; }
+    }
+    .login-card {
+      width: 100%;
+      max-width: 920px;
+      background-color: rgba(8, 18, 36, 0.97);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.68);
+    }
+    .login-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+      background-color: rgba(4, 10, 22, 0.94);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .login-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px 16px;
+    }
+    @media (min-width: 800px) {
+      .login-body { grid-template-columns: 1.32fr 1fr; }
+    }
+    .acc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      max-height: 250px;
+    }
+    @media (min-width: 520px) {
+      .acc-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .acc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      background-color: #0d1c35;
+      border: 1px solid rgba(71, 85, 105, 0.72);
+      border-radius: 13px;
+    }
+    .acc-row:hover { border-color: #38bdf8; background-color: #13294d; }
+    .av-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    /* 選國畫面 */
+    .select-head {
+      flex-shrink: 0;
+      padding: 10px 14px;
+      background-color: rgba(5, 12, 26, 0.97);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .select-filter {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      background-color: rgba(9, 19, 38, 0.94);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .select-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
+      gap: 9px;
+      max-width: 1520px;
+      margin: 0 auto;
+    }
+    .nation-card {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background-color: #0c1a33;
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: border-color 0.14s, background-color 0.14s, transform 0.12s;
+    }
+    .nation-card:hover:not(:disabled) { border-color: #38bdf8; background-color: #142a4f; transform: translateY(-2px); }
+    .nation-card:disabled { opacity: 0.42; cursor: not-allowed; border-color: #334155; }
+
+    /* 主遊戲三欄外殼 */
+    #game-shell {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #040a16;
+    }
+    #hud-top {
+      flex-shrink: 0;
+      z-index: 30;
+      padding: 6px 9px;
+      background-color: rgba(4, 10, 22, 0.98);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.32);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .hud-row-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .hud-actions::-webkit-scrollbar { display: none; }
+    @media (min-width: 1080px) {
+      #hud-top { flex-direction: row; align-items: center; justify-content: space-between; }
+      .hud-actions { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; }
+    }
+    .res-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 7px;
+      border-radius: 8px;
+      background-color: #0a172e;
+      border: 1px solid rgba(100, 116, 139, 0.48);
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+    .inbox-wrap { position: relative; overflow: visible; }
+    .dot-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background-color: #ef4444;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.85);
+    }
+
+    /* 工作區：左側總部 | 中央地圖 | 右側目標抽屜（徹底隔離疊層） */
+    .workspace {
+      flex: 1 1 0%;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+    #left-dock {
+      width: 278px;
+      max-width: 88vw;
+      height: 100%;
+      min-height: 0;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: #060f21;
+      border-right: 1px solid rgba(56, 189, 248, 0.28);
+      overflow: hidden;
+      z-index: 45;
+    }
+    #map-stage {
+      flex: 1 1 0%;
+      min-width: 0;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      z-index: 1;
+    }
+    #world-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #world-svg:active { cursor: grabbing; }
+    #target-backdrop {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      z-index: 55;
+      background-color: rgba(2, 6, 23, 0.72);
+    }
+    #target-drawer {
+      width: 342px;
+      max-width: 94vw;
+      height: 100%;
+      min-height: 0;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: #071124;
+      border-left: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      z-index: 60;
+    }
+    #tgt-tab-content {
+      flex: 1 1 0%;
+      min-height: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    @media (max-width: 1023px) {
+      #left-dock { position: fixed; top: 0; bottom: 0; left: 0; }
+      #target-drawer { position: fixed; top: 0; bottom: 0; right: 0; }
+      .hide-m { display: none !important; }
+    }
+    @media (min-width: 1024px) {
+      #left-dock { position: static; display: flex !important; z-index: 15; }
+      #target-drawer { position: static; z-index: 20; }
+      #target-backdrop { display: none !important; }
+      .only-m { display: none !important; }
+    }
+
+    /* 面板標題與分頁列 */
+    .panel-head {
+      flex-shrink: 0;
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      background-color: #040a16;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tabs-4 {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.85);
+      background-color: #050d1e;
+    }
+    .tab-btn {
+      padding: 11px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      background-color: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #67e8f9;
+      border-bottom-color: #22d3ee;
+      background-color: rgba(14, 116, 144, 0.28);
+    }
+
+    /* 地圖樣式與動畫 */
+    .land-poly {
+      fill: #132a4f;
+      stroke: rgba(56, 189, 248, 0.48);
+      stroke-width: 0.9px;
+      pointer-events: none;
+    }
+    .country-poly {
+      stroke: rgba(125, 211, 252, 0.34);
+      stroke-width: 0.65px;
+      cursor: pointer;
+      transition: fill 0.16s ease;
+    }
+    .country-poly:hover { stroke: #f8fafc; stroke-width: 1.4px; }
+    .country-node { cursor: pointer; }
+    .country-node:hover { stroke: #ffffff; stroke-width: 2px; }
+    .region-lbl {
+      fill: rgba(125, 211, 252, 0.24);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      pointer-events: none;
+      text-anchor: middle;
+    }
+    .arc-line {
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 9 6;
+      animation: dashFlow 0.6s linear infinite;
+    }
+    @keyframes dashFlow { to { stroke-dashoffset: -30; } }
+    .pulse-ring {
+      fill: none;
+      stroke-width: 1.6px;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ringPulse 1.8s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes ringPulse {
+      0% { opacity: 0.95; transform: scale(0.7); }
+      100% { opacity: 0; transform: scale(2.8); }
+    }
+    .radar-sweep {
+      transform-origin: 500px 250px;
+      animation: radarSpin 9s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes radarSpin { to { transform: rotate(360deg); } }
+
+    .map-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 10;
+      padding: 4px 10px;
+      border-radius: 9px;
+      background-color: rgba(4, 10, 22, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      font-size: 10px;
+      color: #7dd3fc;
+      pointer-events: none;
+    }
+    .map-legend {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background-color: rgba(4, 10, 22, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 10px;
+      color: #cbd5e1;
+      pointer-events: none;
+    }
+    .ldot { display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+    .zoom-bar { position: absolute; bottom: 10px; right: 10px; z-index: 12; display: flex; gap: 5px; }
+    #map-tooltip {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background-color: rgba(4, 10, 22, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.58);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+      font-size: 11px;
+      max-width: 220px;
+    }
+
+    /* 彈窗 Modal */
+    .modal-bg {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      z-index: 160;
+      background-color: rgba(2, 6, 23, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #081226;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+    }
+    .modal-wide { max-width: 820px; }
+    .modal-sm { max-width: 440px; }
+    .modal-body {
+      flex: 1 1 0%;
+      min-height: 0;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    /* 進度條與 DEFCON 警戒 */
+    .bar-bg { width: 100%; height: 8px; border-radius: 999px; background-color: #1e293b; overflow: hidden; }
+    .bar-fill { height: 100%; background-color: #10b981; transition: width 0.25s ease; }
+    .rest-anim { animation: restGrow 2.2s linear forwards; background: linear-gradient(90deg, #10b981, #22d3ee); }
+    @keyframes restGrow { from { width: 0%; } to { width: 100%; } }
+    .defcon-1 { background-color: #dc2626; color: #fff; border-color: #f87171; }
+    .defcon-2 { background-color: #ea580c; color: #fff; border-color: #fb923c; }
+    .defcon-3 { background-color: #d97706; color: #0f172a; border-color: #fbbf24; }
+    .defcon-4 { background-color: #0284c7; color: #fff; border-color: #38bdf8; }
+    .defcon-5 { background-color: #059669; color: #fff; border-color: #34d399; }
+
+    /* 特效、提示訊息與診斷列 */
+    #nuke-flash { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 250; pointer-events: none; opacity: 0; }
+    .nuke-flash-on { animation: flashFX 0.85s ease-out forwards; }
+    @keyframes flashFX {
+      0% { opacity: 0; }
+      15% { opacity: 0.92; background-color: #fff7ed; }
+      46% { opacity: 0.52; background-color: #f97316; }
+      100% { opacity: 0; }
+    }
+    .shake-on { animation: shakeFX 0.42s ease-in-out; }
+    @keyframes shakeFX {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-5px, 3px); }
+      40% { transform: translate(5px, -3px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 2px); }
+    }
+    #toast-box {
+      position: fixed;
+      top: 62px;
+      right: 10px;
+      z-index: 280;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: min(88vw, 315px);
+      pointer-events: none;
+    }
+    .toast-item {
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background-color: #0c1d38;
+      color: #e0f2fe;
+    }
+    .toast-ok { background-color: #06281f; border-color: #34d399; color: #d1fae5; }
+    .toast-warn { background-color: #331e05; border-color: #fbbf24; color: #fef3c7; }
+    .toast-err { background-color: #360a14; border-color: #fb7185; color: #ffe4e6; }
+
+    #err-banner {
+      position: fixed;
+      top: 8px; left: 8px; right: 8px;
+      z-index: 320;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background-color: #4c0519;
+      border: 1px solid #fb7185;
+      color: #ffe4e6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72);
+    }
+  </style>
+</head>
+<body class="bg-cmd" style="margin:0;padding:0;background-color:#040a16;color:#e2e8f0;">
+  <!-- 異常診斷列（雙重隱藏保底） -->
+  <div id="err-banner" class="hidden" style="display:none;">
+    <span id="err-text" class="mono"></span>
+    <button id="btn-err-close" type="button" class="btn btn-rose btn-sm">關閉</button>
+  </div>
+
+  <!-- 核爆閃光與即時通知 -->
+  <div id="nuke-flash"></div>
+  <div id="toast-box"></div>
+
+  <!-- ==================== 1. 自選帳號登入畫面 ==================== -->
+  <div id="screen-login" class="screen bg-cmd" style="display:flex;background-color:#040a16;">
+    <div class="login-scroll scroll-y">
+      <div class="login-card">
+        <div class="login-head">
+          <div style="display:flex;align-items:center;gap:11px;">
+            <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#2563eb);display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 18px rgba(6,182,212,0.45);flex-shrink:0;">🌐</div>
+            <div>
+              <div class="mono c-cyan" style="font-size:10px;letter-spacing:0.16em;">GLOBAL WAR COMMAND</div>
+              <h1 style="margin:2px 0 0;font-size:17px;font-weight:900;color:#ffffff;">全球戰爭指揮部：外交・商店與核威懾</h1>
+            </div>
+          </div>
+          <span class="badge c-amber" style="border-color:rgba(251,191,36,0.5);">🎂 好友同樂特別版・197 國</span>
+        </div>
+
+        <div id="login-snap-notice" class="hidden" style="display:none;margin:10px 16px 0;padding:9px 12px;border-radius:11px;background-color:#3a2305;border:1px solid #f59e0b;color:#fef3c7;font-size:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span>📡 偵測到好友分享的戰況快照！登入後將自動載入對方的國家與離線自動防衛設定。</span>
+          <button id="btn-clear-snap" type="button" class="btn btn-amber btn-sm">忽略快照</button>
+        </div>
+
+        <div class="login-body">
+          <!-- 左：選擇現有帳號 -->
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="row-between" style="flex-wrap:wrap;">
+              <h2 class="c-cyan" style="margin:0;font-size:14px;font-weight:900;">👤 選擇指揮官帳號登入</h2>
+              <input id="login-search" type="text" placeholder="搜尋暱稱 / 代碼" style="width:142px;padding:6px 10px;" />
+            </div>
+            <div id="account-list" class="acc-grid scroll-y"></div>
+
+            <div id="pin-prompt-box" class="hidden card" style="display:none;background-color:#171738;border-color:#818cf8;flex-direction:column;gap:8px;">
+              <div class="row-between">
+                <span id="pin-prompt-label" style="font-size:12px;font-weight:700;color:#c7d2fe;">請輸入 PIN 碼</span>
+                <button id="btn-pin-cancel" type="button" class="btn btn-sm">取消</button>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <input id="pin-prompt-input" type="password" placeholder="輸入 PIN 碼" style="flex:1;min-width:0;" />
+                <button id="btn-pin-submit" type="button" class="btn btn-indigo">驗證登入</button>
+              </div>
+              <div id="pin-error-msg" class="hidden c-rose" style="display:none;font-size:11px;font-weight:700;"></div>
+            </div>
+
+            <button id="btn-guest-login" type="button" class="btn btn-primary btn-full">⚡ 訪客快速進入選國</button>
+          </div>
+
+          <!-- 右：建立新帳號 -->
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;background-color:#091427;">
+            <h2 class="c-emerald" style="margin:0;font-size:14px;font-weight:900;">✨ 建立專屬新帳號</h2>
+            <div>
+              <label class="c-muted" style="display:block;font-size:11px;margin-bottom:3px;">指揮官暱稱</label>
+              <input id="new-acc-name" type="text" maxlength="16" placeholder="例如：戰狼指揮官" style="width:100%;" />
+            </div>
+            <div>
+              <label class="c-muted" style="display:block;font-size:11px;margin-bottom:3px;">帳號代碼（英數，不可重複）</label>
+              <input id="new-acc-user" type="text" maxlength="16" placeholder="例如：wolf01" class="mono" style="width:100%;" />
+            </div>
+            <div>
+              <label class="c-muted" style="display:block;font-size:11px;margin-bottom:3px;">PIN 碼鎖（選填，留空免密碼）</label>
+              <input id="new-acc-pin" type="password" maxlength="12" placeholder="設定密碼或留空" style="width:100%;" />
+            </div>
+            <div>
+              <label class="c-muted" style="display:block;font-size:11px;margin-bottom:3px;">選擇專屬徽章</label>
+              <div id="avatar-picker" class="av-grid"></div>
+            </div>
+            <div id="create-acc-err" class="hidden c-rose" style="display:none;font-size:11px;font-weight:700;"></div>
+            <button id="btn-create-account" type="button" class="btn btn-emerald btn-full">➕ 建立帳號並登入</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. 全球 197 國選國畫面 ==================== -->
+  <div id="screen-select" class="screen bg-cmd hidden" style="display:none;background-color:#040a16;">
+    <div class="select-head">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <span id="sel-acc-avatar" style="font-size:25px;">🎖️</span>
+        <div>
+          <div id="sel-acc-name" style="font-size:14px;font-weight:900;color:#fff;">指揮官</div>
+          <div class="c-cyan" style="font-size:11px;">全球 197 國開局軍武完全平等，已選取的國家將自動鎖定不可重選</div>
+        </div>
+      </div>
+      <div class="row-wrap">
+        <button id="btn-resume-save" type="button" class="btn btn-emerald btn-sm hidden" style="display:none;">▶ 繼續上次戰局</button>
+        <button id="btn-reset-locks" type="button" class="btn btn-sm">重設本機鎖定</button>
+        <button id="btn-back-login" type="button" class="btn btn-sm">切換帳號</button>
+      </div>
+    </div>
+    <div class="select-filter">
+      <div class="row-wrap">
+        <input id="sel-search" type="text" placeholder="搜尋國家（例：台灣、英國、美國、日本、中國、北韓...）" style="flex:1;min-width:170px;" />
+        <select id="sel-region">
+          <option value="ALL">全部大洲（197 國）</option>
+          <option value="Asia">亞洲</option>
+          <option value="Europe">歐洲</option>
+          <option value="Africa">非洲</option>
+          <option value="Americas">美洲</option>
+          <option value="Oceania">大洋洲</option>
+        </select>
+        <span id="sel-count" class="mono c-muted" style="font-size:11px;">197 國</span>
+      </div>
+      <div id="quick-pick-row" class="row-wrap" style="gap:5px;"></div>
+    </div>
+    <div class="scroll-y" style="flex:1 1 0%;min-height:0;padding:12px 14px;">
+      <div id="sel-grid" class="select-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. 主遊戲指揮中心 ==================== -->
+  <div id="game-shell" class="hidden" style="display:none;background-color:#040a16;">
+    <header id="hud-top">
+      <div class="hud-row-main">
+        <div class="row-wrap" style="flex-wrap:nowrap;">
+          <button id="btn-toggle-left" type="button" class="btn btn-sm only-m">☰ 總部</button>
+          <span id="hud-flag" style="font-size:21px;line-height:1;">🌐</span>
+          <div style="line-height:1.18;">
+            <div style="display:flex;align-items:center;gap:5px;">
+              <span id="hud-nation-name" style="font-size:13px;font-weight:900;color:#fff;white-space:nowrap;">國家</span>
+              <span id="hud-defcon" class="badge mono defcon-5">DEFCON 5</span>
+            </div>
+            <div class="mono c-cyan" style="font-size:10px;display:flex;gap:6px;margin-top:1px;">
+              <span id="hud-day">DAY 1</span>
+              <span id="hud-election-cd" class="c-amber">選戰: 3天後</span>
+              <span id="hud-clock" class="hide-m c-muted">00:00:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="row-wrap" style="gap:4px;">
+          <span class="res-pill c-emerald">💰 <b id="hud-money">$0M</b></span>
+          <span class="res-pill c-rose">❤️ <b id="hud-hp">0</b></span>
+          <span class="res-pill c-cyan">🪖 <b id="hud-army">0</b></span>
+          <span class="res-pill c-amber">☢️ <b id="hud-nukes">0</b></span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-open-find" type="button" class="btn btn-sm">🔍 找國</button>
+        <button id="btn-open-inbox" type="button" class="btn btn-indigo btn-sm inbox-wrap">
+          📬 收件箱
+          <span id="inbox-badge" class="dot-badge hidden" style="display:none;">0</span>
+        </button>
+        <button id="btn-open-shop" type="button" class="btn btn-amber btn-sm">🛒 商店</button>
+        <button id="btn-open-gift" type="button" class="btn btn-pink btn-sm">🎁 贈武</button>
+        <button id="btn-open-war" type="button" class="btn btn-rose btn-sm">⚔️ 戰況</button>
+        <button id="btn-open-un" type="button" class="btn btn-primary btn-sm">🏛️ 聯合國</button>
+        <button id="btn-open-autodef" type="button" class="btn btn-teal btn-sm">⚙️ 反擊</button>
+        <button id="btn-open-code" type="button" class="btn btn-sm">🔑 序號</button>
+        <button id="btn-open-online" type="button" class="btn btn-emerald btn-sm">📡 連線</button>
+        <button id="btn-open-account" type="button" class="btn btn-sm">👤 帳號</button>
+        <button id="btn-toggle-sfx" type="button" class="btn btn-sm" title="音效開關">🔊</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- 左側國家指揮總部 -->
+      <aside id="left-dock" class="hidden" style="display:none;">
+        <div class="panel-head">
+          <span class="c-cyan" style="font-size:12px;font-weight:900;">🏛️ 國家指揮總部</span>
+          <button id="btn-close-left" type="button" class="btn btn-sm only-m">✕</button>
+        </div>
+        <div class="scroll-y" style="flex:1 1 0%;min-height:0;padding:10px;display:flex;flex-direction:column;gap:9px;">
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="row-between">
+              <span style="font-size:11px;font-weight:800;color:#cbd5e1;">時程與戰備</span>
+              <span id="dock-regime-badge" class="badge c-cyan">民主體制</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="btn-next-day" type="button" class="btn btn-primary btn-sm" style="flex:1;">⏭ 推進 +1 天</button>
+              <button id="btn-auto-day" type="button" class="btn btn-sm">自動: 關</button>
+            </div>
+            <button id="btn-rest" type="button" class="btn btn-emerald btn-sm btn-full">🛌 休整部隊（恢復戰力）</button>
+            <div id="rest-progress-bg" class="bar-bg hidden" style="display:none;"><div id="rest-progress-bar" class="bar-fill" style="width:0%;"></div></div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:7px;">
+            <div class="row-between">
+              <span class="c-cyan" style="font-size:11px;font-weight:800;">常規與尖端軍武</span>
+              <span id="dock-support" class="mono c-emerald" style="font-size:11px;font-weight:700;">民意 75%</span>
+            </div>
+            <div id="dock-arsenal-grid" class="grid-2 mono" style="font-size:11px;gap:6px;"></div>
+            <div id="dock-tech-chips" class="row-wrap" style="gap:4px;"></div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:5px;font-size:11px;">
+            <div class="row-between"><span class="c-muted">每日稅收（含佔領/貿易）</span><b id="dock-income" class="mono c-emerald">+$1,000M</b></div>
+            <div class="row-between"><span class="c-muted">已佔領領土</span><b id="dock-occupied" class="mono c-cyan">0 國</b></div>
+            <div class="row-between"><span class="c-muted">建交 / 同盟國</span><b id="dock-allies" class="mono c-indigo">0 國</b></div>
+            <div class="row-between"><span class="c-muted">進行中戰線</span><b id="dock-wars" class="mono c-rose">0 場</b></div>
+            <div id="dock-occupied-by-box" class="hidden" style="display:none;margin-top:6px;padding:8px;border-radius:10px;background-color:#450a19;border:1px solid #fb7185;color:#fecdd3;font-size:11px;font-weight:700;"></div>
+          </div>
+
+          <div class="card" style="border-color:rgba(249,115,22,0.45);display:flex;flex-direction:column;gap:7px;">
+            <div style="font-size:11px;font-weight:800;color:#fdba74;">🔥 國家體制與發動革命</div>
+            <select id="sel-new-regime" style="width:100%;">
+              <option value="democratic">民主體制（每 4 天大選・稅收+150）</option>
+              <option value="hybrid">混合體制（每 4 天大選・平衡）</option>
+              <option value="authoritarian">極權體制（免除大選・維穩+$800M）</option>
+            </select>
+            <div class="grid-2" style="gap:6px;">
+              <button id="btn-reform-regime" type="button" class="btn btn-indigo btn-sm">和平修憲 $1.5B</button>
+              <button id="btn-revolution" type="button" class="btn btn-amber btn-sm">🔥 武裝革命</button>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:6px;">
+            <div class="row-between">
+              <span style="font-size:11px;font-weight:800;">📜 即時戰略電報</span>
+              <span class="c-muted" style="font-size:10px;">最新 12 筆</span>
+            </div>
+            <div id="dock-log" class="scroll-y" style="max-height:175px;display:flex;flex-direction:column;gap:5px;font-size:11px;"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中央互動世界地圖 -->
+      <main id="map-stage" class="bg-grid">
+        <svg id="world-svg" role="img" aria-label="全球戰略互動地圖"></svg>
+        <div id="map-tooltip" class="hidden" style="display:none;"></div>
+        <div id="map-mode-pill" class="map-pill">全球雷達戰術地圖（拖曳平移・點國操作）</div>
+        <div class="map-legend hide-m">
+          <span><i class="ldot" style="background-color:#22d3ee;"></i>我方</span>
+          <span><i class="ldot" style="background-color:#14b8a6;"></i>佔領</span>
+          <span><i class="ldot" style="background-color:#10b981;"></i>建交/盟友</span>
+          <span><i class="ldot" style="background-color:#e11d48;"></i>交戰</span>
+          <span><i class="ldot" style="background-color:#d97706;"></i>條約中</span>
+          <span><i class="ldot" style="background-color:#3b5c8e;"></i>中立</span>
+        </div>
+        <div class="zoom-bar">
+          <button id="btn-zoom-in" type="button" class="btn btn-sm" style="width:36px;height:36px;font-size:16px;">＋</button>
+          <button id="btn-zoom-out" type="button" class="btn btn-sm" style="width:36px;height:36px;font-size:16px;">－</button>
+          <button id="btn-zoom-reset" type="button" class="btn btn-sm" style="height:36px;">重置</button>
+        </div>
+      </main>
+
+      <!-- 手機版右側抽屜遮罩 -->
+      <div id="target-backdrop" class="hidden" style="display:none;"></div>
+
+      <!-- 右側目標國獨立操作抽屜 -->
+      <aside id="target-drawer" class="hidden" style="display:none;">
+        <div class="panel-head" style="flex-direction:column;align-items:stretch;gap:7px;">
+          <div class="row-between" style="align-items:flex-start;">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+              <span id="tgt-flag" style="font-size:29px;line-height:1;">🇺🇸</span>
+              <div style="min-width:0;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <h3 id="tgt-name" style="margin:0;font-size:15px;font-weight:900;color:#fff;">美國</h3>
+                  <span id="tgt-iso" class="mono c-muted" style="font-size:10px;">USA</span>
+                </div>
+                <div id="tgt-meta" class="c-cyan" style="font-size:11px;margin-top:2px;">Americas ｜ 民主體制</div>
+              </div>
+            </div>
+            <button id="btn-close-target" type="button" class="btn btn-sm">✕</button>
+          </div>
+          <div id="tgt-badges" class="row-wrap" style="gap:4px;"></div>
+          <div>
+            <div class="row-between mono" style="font-size:10px;margin-bottom:3px;">
+              <span class="c-muted">國家完整度 HP</span>
+              <b id="tgt-hp-text">1000 / 1000</b>
+            </div>
+            <div class="bar-bg"><div id="tgt-hp-bar" class="bar-fill" style="width:100%;"></div></div>
+          </div>
+        </div>
+
+        <div class="tabs-4">
+          <button type="button" data-tgt-tab="attack" class="tab-btn">⚔️ 攻擊</button>
+          <button type="button" data-tgt-tab="diplo" class="tab-btn">🤝 外交</button>
+          <button type="button" data-tgt-tab="gift" class="tab-btn">🎁 贈武</button>
+          <button type="button" data-tgt-tab="intel" class="tab-btn">🛡️ 軍情</button>
+        </div>
+
+        <div id="tgt-tab-content" class="scroll-y"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ==================== 4. 各功能彈窗 ==================== -->
+  <div id="modal-find" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box modal-sm">
+      <div class="panel-head">
+        <span class="c-cyan" style="font-size:13px;font-weight:900;">🔍 快速搜尋全球 197 國</span>
+        <button type="button" data-close-modal="modal-find" class="btn btn-sm">關閉</button>
+      </div>
+      <div style="padding:10px;border-bottom:1px solid #1e293b;flex-shrink:0;">
+        <input id="find-input" type="text" placeholder="輸入國名或代碼（例：美國、英國、台灣、USA...）" style="width:100%;" />
+      </div>
+      <div id="find-list" class="modal-body scroll-y" style="gap:6px;"></div>
+    </div>
+  </div>
+
+  <div id="modal-inbox" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box">
+      <div class="panel-head" style="flex-wrap:wrap;">
+        <span class="c-indigo" style="font-size:13px;font-weight:900;">📬 國際收件箱（邦交動態・禮物領取・提案）</span>
+        <div class="row-wrap">
+          <button id="btn-claim-all-gifts" type="button" class="btn btn-pink btn-sm">🎁 一鍵全領禮物</button>
+          <button type="button" data-close-modal="modal-inbox" class="btn btn-sm">關閉</button>
+        </div>
+      </div>
+      <div class="row-wrap" style="flex-shrink:0;padding:8px 12px;border-bottom:1px solid #1e293b;">
+        <button type="button" data-inbox-filter="all" class="btn btn-sm inbox-flt-btn">全部</button>
+        <button type="button" data-inbox-filter="gift" class="btn btn-sm inbox-flt-btn">🎁 軍武禮物</button>
+        <button type="button" data-inbox-filter="diplo" class="btn btn-sm inbox-flt-btn">🤝 A國↔B國邦交動態</button>
+        <button type="button" data-inbox-filter="proposal" class="btn btn-sm inbox-flt-btn">🕊️ 簽約提案</button>
+      </div>
+      <div id="inbox-list" class="modal-body scroll-y"></div>
+    </div>
+  </div>
+
+  <div id="modal-shop" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box modal-wide">
+      <div class="panel-head" style="flex-wrap:wrap;">
+        <div>
+          <div class="c-amber" style="font-size:14px;font-weight:900;">🛒 尖端軍武商店 & 🔬 新武器研發中心</div>
+          <div class="c-muted" style="font-size:11px;">採購常規與新型武裝，研發無人機、極音速飛彈、神盾軍艦與反導系統</div>
+        </div>
+        <div class="row-wrap">
+          <span id="shop-money-pill" class="res-pill c-emerald">$0M</span>
+          <button type="button" data-close-modal="modal-shop" class="btn btn-sm">關閉</button>
+        </div>
+      </div>
+      <div class="row-wrap" style="flex-shrink:0;padding:8px 14px;border-bottom:1px solid #1e293b;">
+        <button type="button" data-shop-tab="buy" class="btn btn-sm shop-tab-btn">🛒 武器採購</button>
+        <button type="button" data-shop-tab="tech" class="btn btn-sm shop-tab-btn">🔬 尖端研發科技</button>
+      </div>
+      <div id="shop-body" class="modal-body scroll-y"></div>
+    </div>
+  </div>
+
+  <div id="modal-gift" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box modal-sm">
+      <div class="panel-head">
+        <span class="c-pink" style="font-size:13px;font-weight:900;">🎁 全球軍武贈禮派遣中心</span>
+        <button type="button" data-close-modal="modal-gift" class="btn btn-sm">關閉</button>
+      </div>
+      <div id="gift-hub-body" class="modal-body scroll-y"></div>
+    </div>
+  </div>
+
+  <div id="modal-war" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box">
+      <div class="panel-head">
+        <span class="c-rose" style="font-size:13px;font-weight:900;">⚔️ 即時戰況與領土佔領總覽</span>
+        <button type="button" data-close-modal="modal-war" class="btn btn-sm">關閉</button>
+      </div>
+      <div id="war-body" class="modal-body scroll-y"></div>
+    </div>
+  </div>
+
+  <div id="modal-un" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box">
+      <div class="panel-head">
+        <span class="c-cyan" style="font-size:13px;font-weight:900;">🏛️ 聯合國總部與國際決議</span>
+        <button type="button" data-close-modal="modal-un" class="btn btn-sm">關閉</button>
+      </div>
+      <div id="un-body" class="modal-body scroll-y"></div>
+    </div>
+  </div>
+
+  <div id="modal-autodef" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box">
+      <div class="panel-head">
+        <span class="c-teal" style="font-size:13px;font-weight:900;">⚙️ 離線無人值守・自動反擊系統</span>
+        <button type="button" data-close-modal="modal-autodef" class="btn btn-sm">關閉</button>
+      </div>
+      <div id="autodef-body" class="modal-body scroll-y"></div>
+    </div>
+  </div>
+
+  <div id="modal-code" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box modal-sm">
+      <div class="panel-head">
+        <span style="font-size:13px;font-weight:900;color:#f1f5f9;">🔑 指揮授權序號終端</span>
+        <button type="button" data-close-modal="modal-code" class="btn btn-sm">關閉</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:12px;color:#cbd5e1;">請輸入授權補給序號以兌換戰略支援物資。</p>
+        <div style="display:flex;gap:8px;">
+          <input id="code-input" type="text" placeholder="輸入序號..." class="mono" style="flex:1;min-width:0;" />
+          <button id="btn-code-submit" type="button" class="btn btn-primary">兌換</button>
+        </div>
+        <div id="code-result" class="hidden" style="display:none;padding:10px;border-radius:10px;font-size:12px;font-weight:700;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-online" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box">
+      <div class="panel-head">
+        <span class="c-emerald" style="font-size:13px;font-weight:900;">📡 多人好友連線・聊天・快照與發佈指南</span>
+        <button type="button" data-close-modal="modal-online" class="btn btn-sm">關閉</button>
+      </div>
+      <div id="online-body" class="modal-body scroll-y"></div>
+    </div>
+  </div>
+
+  <div id="modal-account" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box modal-sm">
+      <div class="panel-head">
+        <span style="font-size:13px;font-weight:900;color:#f1f5f9;">👤 指揮官帳號管理</span>
+        <button type="button" data-close-modal="modal-account" class="btn btn-sm">關閉</button>
+      </div>
+      <div id="account-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="modal-election" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box" style="max-width:540px;border-color:#f59e0b;">
+      <div class="panel-head" style="background-color:#3a2204;">
+        <div>
+          <div class="mono c-amber" style="font-size:10px;">每四日國內大選</div>
+          <div id="election-title" style="font-size:15px;font-weight:900;color:#fff;">🗳️ 國內選戰投票日</div>
+        </div>
+      </div>
+      <div id="election-body" class="modal-body scroll-y"></div>
+    </div>
+  </div>
+
+  <div id="modal-meeting" class="modal-bg hidden" style="display:none;">
+    <div class="modal-box modal-sm" style="text-align:center;">
+      <div id="meeting-body" class="modal-body" style="padding:22px;"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* ==================== 1. 安全工具函式（純 ES5・全面容錯） ==================== */
+    function el(id) { return document.getElementById(id); }
+    function qAll(root, sel) {
+      return Array.prototype.slice.call((root || document).querySelectorAll(sel));
+    }
+    function on(id, ev, fn) {
+      var n = el(id);
+      if (n) n.addEventListener(ev, fn);
+    }
+    function showEl(id, disp) {
+      var n = el(id);
+      if (!n) return;
+      n.classList.remove('hidden');
+      n.style.display = disp || 'block';
+    }
+    function hideEl(id) {
+      var n = el(id);
+      if (!n) return;
+      n.classList.add('hidden');
+      n.style.display = 'none';
+    }
+    function isHidden(id) {
+      var n = el(id);
+      if (!n) return true;
+      return n.classList.contains('hidden') || n.style.display === 'none';
+    }
+    function esc(s) {
+      return String(s === null || s === undefined ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function fmtNum(n) { return Math.round(Number(n) || 0).toLocaleString('en-US'); }
+    function fmtMoney(n) {
+      var v = Math.round(Number(n) || 0);
+      return (v < 0 ? '-$' : '$') + Math.abs(v).toLocaleString('en-US') + 'M';
+    }
+    function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+    function pad3(s) {
+      var str = String(s || '');
+      while (str.length < 3) str = '0' + str;
+      return str;
+    }
+    function nowTime() { return new Date().toTimeString().slice(0, 8); }
+    function objCopy(src) {
+      var out = {};
+      if (!src) return out;
+      var ks = Object.keys(src);
+      for (var i = 0; i < ks.length; i++) out[ks[i]] = src[ks[i]];
+      return out;
+    }
+
+    var memStore = {};
+    function safeGetJSON(k, fb) {
+      try {
+        var raw = (typeof window.localStorage !== 'undefined' && window.localStorage) ? window.localStorage.getItem(k) : memStore[k];
+        return raw ? JSON.parse(raw) : fb;
+      } catch (e) { return fb; }
+    }
+    function safeSetJSON(k, v) {
+      try {
+        var raw = JSON.stringify(v);
+        memStore[k] = raw;
+        if (typeof window.localStorage !== 'undefined' && window.localStorage) {
+          window.localStorage.setItem(k, raw);
+        }
+      } catch (e) {}
+    }
+    function b64Enc(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function b64Dec(str) { return decodeURIComponent(escape(atob(str))); }
+    function copyText(txt) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.top = '-999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    function isSpecial(iso) { return iso === 'GBR'; }
+
+    function showErr(msg) {
+      var t = el('err-text');
+      if (t) t.textContent = '系統診斷：' + String(msg || '未知錯誤');
+      showEl('err-banner', 'flex');
+    }
+    window.addEventListener('error', function (ev) {
+      if (ev && ev.message && (ev.lineno || ev.message !== 'Script error.')) {
+        showErr(ev.message + (ev.lineno ? ' [L' + ev.lineno + ']' : ''));
+      }
+    });
+
+    /* ==================== 2. 原生 Web Audio 音效 ==================== */
+    var sfx = {
+      enabled: true,
+      ctx: null,
+      ensure: function () {
+        if (!this.ctx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) { try { this.ctx = new AC(); } catch (e) {} }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          try { this.ctx.resume(); } catch (e) {}
+        }
+      },
+      tone: function (f1, dur, type, vol, f2) {
+        if (!this.enabled) return;
+        this.ensure();
+        if (!this.ctx) return;
+        try {
+          var t = this.ctx.currentTime;
+          var osc = this.ctx.createOscillator();
+          var g = this.ctx.createGain();
+          osc.type = type || 'sine';
+          osc.frequency.setValueAtTime(f1, t);
+          if (f2) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+          g.gain.setValueAtTime(vol || 0.06, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          osc.connect(g);
+          g.connect(this.ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        } catch (e) {}
+      },
+      play: function (k) {
+        if (k === 'click') this.tone(660, 0.05, 'triangle', 0.04, 420);
+        else if (k === 'ok') { this.tone(440, 0.08, 'sine', 0.05); setTimeout(function () { sfx.tone(659, 0.14, 'sine', 0.05); }, 65); }
+        else if (k === 'buy') { this.tone(523, 0.08, 'sine', 0.06); setTimeout(function () { sfx.tone(784, 0.15, 'sine', 0.06); }, 70); }
+        else if (k === 'gift') { this.tone(587, 0.09, 'triangle', 0.06); setTimeout(function () { sfx.tone(880, 0.15, 'triangle', 0.06); }, 85); }
+        else if (k === 'missile') this.tone(240, 0.32, 'sawtooth', 0.065, 65);
+        else if (k === 'nuke') { this.tone(110, 0.8, 'sawtooth', 0.1, 28); setTimeout(function () { sfx.tone(66, 0.6, 'triangle', 0.09, 22); }, 95); }
+        else if (k === 'err') this.tone(185, 0.15, 'square', 0.045, 115);
+      }
+    };
+
+    /* ==================== 3. 全球 197 國資料與精緻離線大陸輪廓 ==================== */
+    var COUNTRIES_RAW = [
+      ['TWN','158','台灣','Taiwan','🇹🇼','Asia',121.0,23.7,'democratic'],
+      ['CHN','156','中國','China','🇨🇳','Asia',104.2,35.9,'authoritarian'],
+      ['JPN','392','日本','Japan','🇯🇵','Asia',138.3,36.2,'democratic'],
+      ['KOR','410','南韓','South Korea','🇰🇷','Asia',127.8,35.9,'democratic'],
+      ['PRK','408','北韓','North Korea','🇰🇵','Asia',127.5,40.3,'authoritarian'],
+      ['MNG','496','蒙古','Mongolia','🇲🇳','Asia',103.8,46.9,'democratic'],
+      ['VNM','704','越南','Vietnam','🇻🇳','Asia',108.3,14.1,'authoritarian'],
+      ['THA','764','泰國','Thailand','🇹🇭','Asia',101.0,15.9,'hybrid'],
+      ['MYS','458','馬來西亞','Malaysia','🇲🇾','Asia',102.0,4.2,'democratic'],
+      ['SGP','702','新加坡','Singapore','🇸🇬','Asia',103.8,1.35,'hybrid'],
+      ['IDN','360','印尼','Indonesia','🇮🇩','Asia',113.9,-0.8,'democratic'],
+      ['PHL','608','菲律賓','Philippines','🇵🇭','Asia',121.8,12.9,'democratic'],
+      ['MMR','104','緬甸','Myanmar','🇲🇲','Asia',96.0,21.9,'authoritarian'],
+      ['LAO','418','寮國','Laos','🇱🇦','Asia',102.5,19.9,'authoritarian'],
+      ['KHM','116','柬埔寨','Cambodia','🇰🇭','Asia',105.0,12.6,'authoritarian'],
+      ['BRN','096','汶萊','Brunei','🇧🇳','Asia',114.7,4.5,'authoritarian'],
+      ['TLS','626','東帝汶','Timor-Leste','🇹🇱','Asia',125.7,-8.9,'democratic'],
+      ['IND','356','印度','India','🇮🇳','Asia',78.9,20.6,'democratic'],
+      ['PAK','586','巴基斯坦','Pakistan','🇵🇰','Asia',69.3,30.4,'hybrid'],
+      ['BGD','050','孟加拉','Bangladesh','🇧🇩','Asia',90.4,23.7,'hybrid'],
+      ['LKA','144','斯里蘭卡','Sri Lanka','🇱🇰','Asia',80.8,7.9,'democratic'],
+      ['NPL','524','尼泊爾','Nepal','🇳🇵','Asia',84.1,28.4,'democratic'],
+      ['BTN','064','不丹','Bhutan','🇧🇹','Asia',90.4,27.5,'hybrid'],
+      ['MDV','462','馬爾地夫','Maldives','🇲🇻','Asia',73.2,3.2,'democratic'],
+      ['AFG','004','阿富汗','Afghanistan','🇦🇫','Asia',67.7,33.9,'authoritarian'],
+      ['KAZ','398','哈薩克','Kazakhstan','🇰🇿','Asia',66.9,48.0,'authoritarian'],
+      ['UZB','860','烏茲別克','Uzbekistan','🇺🇿','Asia',64.6,41.4,'authoritarian'],
+      ['TKM','795','土庫曼','Turkmenistan','🇹🇲','Asia',59.6,38.9,'authoritarian'],
+      ['KGZ','417','吉爾吉斯','Kyrgyzstan','🇰🇬','Asia',74.8,41.2,'hybrid'],
+      ['TJK','762','塔吉克','Tajikistan','🇹🇯','Asia',71.3,38.9,'authoritarian'],
+      ['IRN','364','伊朗','Iran','🇮🇷','Asia',53.7,32.4,'authoritarian'],
+      ['IRQ','368','伊拉克','Iraq','🇮🇶','Asia',43.7,33.2,'hybrid'],
+      ['SYR','760','敘利亞','Syria','🇸🇾','Asia',39.0,34.8,'authoritarian'],
+      ['LBN','422','黎巴嫩','Lebanon','🇱🇧','Asia',35.9,33.9,'hybrid'],
+      ['JOR','400','約旦','Jordan','🇯🇴','Asia',36.2,30.6,'hybrid'],
+      ['ISR','376','以色列','Israel','🇮🇱','Asia',34.9,31.0,'democratic'],
+      ['PSE','275','巴勒斯坦','Palestine','🇵🇸','Asia',35.2,31.9,'hybrid'],
+      ['SAU','682','沙烏地阿拉伯','Saudi Arabia','🇸🇦','Asia',45.1,23.9,'authoritarian'],
+      ['ARE','784','阿聯酋','UAE','🇦🇪','Asia',53.8,23.4,'authoritarian'],
+      ['QAT','634','卡達','Qatar','🇶🇦','Asia',51.2,25.4,'authoritarian'],
+      ['BHR','048','巴林','Bahrain','🇧🇭','Asia',50.6,26.0,'authoritarian'],
+      ['KWT','414','科威特','Kuwait','🇰🇼','Asia',47.5,29.3,'hybrid'],
+      ['OMN','512','阿曼','Oman','🇴🇲','Asia',55.9,21.5,'authoritarian'],
+      ['YEM','887','葉門','Yemen','🇾🇪','Asia',48.5,15.6,'authoritarian'],
+      ['ARM','051','亞美尼亞','Armenia','🇦🇲','Asia',45.0,40.1,'democratic'],
+      ['AZE','031','亞塞拜然','Azerbaijan','🇦🇿','Asia',47.6,40.1,'authoritarian'],
+      ['GEO','268','喬治亞','Georgia','🇬🇪','Asia',43.4,42.3,'democratic'],
+      ['CYP','196','賽普勒斯','Cyprus','🇨🇾','Asia',33.4,35.1,'democratic'],
+      ['TUR','792','土耳其','Turkey','🇹🇷','Asia',35.2,39.0,'hybrid'],
+      ['GBR','826','英國','United Kingdom','🇬🇧','Europe',-2.0,54.0,'democratic'],
+      ['IRL','372','愛爾蘭','Ireland','🇮🇪','Europe',-8.2,53.4,'democratic'],
+      ['FRA','250','法國','France','🇫🇷','Europe',2.2,46.2,'democratic'],
+      ['DEU','276','德國','Germany','🇩🇪','Europe',10.5,51.2,'democratic'],
+      ['ITA','380','義大利','Italy','🇮🇹','Europe',12.6,41.9,'democratic'],
+      ['ESP','724','西班牙','Spain','🇪🇸','Europe',-3.7,40.5,'democratic'],
+      ['PRT','620','葡萄牙','Portugal','🇵🇹','Europe',-8.2,39.4,'democratic'],
+      ['NLD','528','荷蘭','Netherlands','🇳🇱','Europe',5.3,52.1,'democratic'],
+      ['BEL','056','比利時','Belgium','🇧🇪','Europe',4.5,50.5,'democratic'],
+      ['LUX','442','盧森堡','Luxembourg','🇱🇺','Europe',6.1,49.8,'democratic'],
+      ['CHE','756','瑞士','Switzerland','🇨🇭','Europe',8.2,46.8,'democratic'],
+      ['AUT','040','奧地利','Austria','🇦🇹','Europe',14.6,47.5,'democratic'],
+      ['POL','616','波蘭','Poland','🇵🇱','Europe',19.1,51.9,'democratic'],
+      ['CZE','203','捷克','Czechia','🇨🇿','Europe',15.5,49.8,'democratic'],
+      ['SVK','703','斯洛伐克','Slovakia','🇸🇰','Europe',19.7,48.7,'democratic'],
+      ['HUN','348','匈牙利','Hungary','🇭🇺','Europe',19.5,47.2,'hybrid'],
+      ['ROU','642','羅馬尼亞','Romania','🇷🇴','Europe',24.9,45.9,'democratic'],
+      ['BGR','100','保加利亞','Bulgaria','🇧🇬','Europe',25.5,42.7,'democratic'],
+      ['GRC','300','希臘','Greece','🇬🇷','Europe',21.8,39.1,'democratic'],
+      ['HRV','191','克羅埃西亞','Croatia','🇭🇷','Europe',15.2,45.1,'democratic'],
+      ['SVN','705','斯洛維尼亞','Slovenia','🇸🇮','Europe',14.9,46.2,'democratic'],
+      ['SRB','688','塞爾維亞','Serbia','🇷🇸','Europe',21.0,44.0,'hybrid'],
+      ['BIH','070','波赫','Bosnia & Herz.','🇧🇦','Europe',17.7,43.9,'hybrid'],
+      ['MNE','499','蒙特內哥羅','Montenegro','🇲🇪','Europe',19.4,42.7,'democratic'],
+      ['ALB','008','阿爾巴尼亞','Albania','🇦🇱','Europe',20.2,41.2,'democratic'],
+      ['MKD','807','北馬其頓','North Macedonia','🇲🇰','Europe',21.7,41.6,'democratic'],
+      ['XKX','-99','科索沃','Kosovo','🇽🇰','Europe',20.9,42.6,'democratic'],
+      ['MDA','498','摩爾多瓦','Moldova','🇲🇩','Europe',28.4,47.4,'democratic'],
+      ['UKR','804','烏克蘭','Ukraine','🇺🇦','Europe',31.2,48.4,'democratic'],
+      ['BLR','112','白俄羅斯','Belarus','🇧🇾','Europe',27.9,53.7,'authoritarian'],
+      ['RUS','643','俄羅斯','Russia','🇷🇺','Europe',95.0,61.5,'authoritarian'],
+      ['LTU','440','立陶宛','Lithuania','🇱🇹','Europe',23.9,55.2,'democratic'],
+      ['LVA','428','拉脫維亞','Latvia','🇱🇻','Europe',24.6,56.9,'democratic'],
+      ['EST','233','愛沙尼亞','Estonia','🇪🇪','Europe',25.0,58.6,'democratic'],
+      ['FIN','246','芬蘭','Finland','🇫🇮','Europe',25.7,61.9,'democratic'],
+      ['SWE','752','瑞典','Sweden','🇸🇪','Europe',18.6,60.1,'democratic'],
+      ['NOR','578','挪威','Norway','🇳🇴','Europe',8.5,60.5,'democratic'],
+      ['DNK','208','丹麥','Denmark','🇩🇰','Europe',9.5,56.3,'democratic'],
+      ['ISL','352','冰島','Iceland','🇮🇸','Europe',-19.0,65.0,'democratic'],
+      ['MLT','470','馬爾他','Malta','🇲🇹','Europe',14.4,35.9,'democratic'],
+      ['AND','020','安道爾','Andorra','🇦🇩','Europe',1.6,42.5,'democratic'],
+      ['MCO','492','摩納哥','Monaco','🇲🇨','Europe',7.4,43.7,'democratic'],
+      ['SMR','674','聖馬利諾','San Marino','🇸🇲','Europe',12.5,43.9,'democratic'],
+      ['LIE','438','列支敦斯登','Liechtenstein','🇱🇮','Europe',9.5,47.2,'democratic'],
+      ['VAT','336','梵蒂岡','Vatican City','🇻🇦','Europe',12.5,41.9,'authoritarian'],
+      ['EGY','818','埃及','Egypt','🇪🇬','Africa',30.8,26.8,'authoritarian'],
+      ['LBY','434','利比亞','Libya','🇱🇾','Africa',17.2,26.3,'hybrid'],
+      ['TUN','788','突尼西亞','Tunisia','🇹🇳','Africa',9.5,33.9,'hybrid'],
+      ['DZA','012','阿爾及利亞','Algeria','🇩🇿','Africa',1.7,28.0,'authoritarian'],
+      ['MAR','504','摩洛哥','Morocco','🇲🇦','Africa',-7.1,31.8,'hybrid'],
+      ['MRT','478','茅利塔尼亞','Mauritania','🇲🇷','Africa',-10.9,21.0,'hybrid'],
+      ['MLI','466','馬利','Mali','🇲🇱','Africa',-4.0,17.6,'authoritarian'],
+      ['NER','562','尼日','Niger','🇳🇪','Africa',8.1,17.6,'authoritarian'],
+      ['BFA','854','布吉納法索','Burkina Faso','🇧🇫','Africa',-1.6,12.2,'authoritarian'],
+      ['TCD','148','查德','Chad','🇹🇩','Africa',18.7,15.5,'authoritarian'],
+      ['SDN','729','蘇丹','Sudan','🇸🇩','Africa',30.2,12.9,'authoritarian'],
+      ['SSD','728','南蘇丹','South Sudan','🇸🇸','Africa',31.3,6.9,'authoritarian'],
+      ['ERI','232','厄利垂亞','Eritrea','🇪🇷','Africa',39.8,15.2,'authoritarian'],
+      ['ETH','231','衣索比亞','Ethiopia','🇪🇹','Africa',40.5,9.1,'hybrid'],
+      ['DJI','262','吉布地','Djibouti','🇩🇯','Africa',42.6,11.8,'authoritarian'],
+      ['SOM','706','索馬利亞','Somalia','🇸🇴','Africa',46.2,5.2,'hybrid'],
+      ['KEN','404','肯亞','Kenya','🇰🇪','Africa',37.9,-0.02,'democratic'],
+      ['UGA','800','烏干達','Uganda','🇺🇬','Africa',32.3,1.4,'authoritarian'],
+      ['RWA','646','盧安達','Rwanda','🇷🇼','Africa',29.9,-1.9,'authoritarian'],
+      ['BDI','108','蒲隆地','Burundi','🇧🇮','Africa',29.9,-3.4,'authoritarian'],
+      ['TZA','834','坦尚尼亞','Tanzania','🇹🇿','Africa',34.9,-6.4,'hybrid'],
+      ['COD','180','剛果民主共和國','DR Congo','🇨🇩','Africa',21.8,-4.0,'hybrid'],
+      ['COG','178','剛果共和國','Republic of Congo','🇨🇬','Africa',15.8,-0.2,'authoritarian'],
+      ['GAB','266','加彭','Gabon','🇬🇦','Africa',11.6,-0.8,'authoritarian'],
+      ['GNQ','226','赤道幾內亞','Equatorial Guinea','🇬🇶','Africa',10.3,1.7,'authoritarian'],
+      ['CMR','120','喀麥隆','Cameroon','🇨🇲','Africa',12.4,7.4,'authoritarian'],
+      ['CAF','140','中非共和國','Central African Rep.','🇨🇫','Africa',20.9,6.6,'authoritarian'],
+      ['NGA','566','奈及利亞','Nigeria','🇳🇬','Africa',8.7,9.1,'democratic'],
+      ['BEN','204','貝南','Benin','🇧🇯','Africa',2.3,9.3,'democratic'],
+      ['TGO','768','多哥','Togo','🇹🇬','Africa',0.8,8.6,'authoritarian'],
+      ['GHA','288','迦納','Ghana','🇬🇭','Africa',-1.0,7.9,'democratic'],
+      ['CIV','384','象牙海岸','Cote dIvoire','🇨🇮','Africa',-5.5,7.5,'hybrid'],
+      ['LBR','430','賴比瑞亞','Liberia','🇱🇷','Africa',-9.4,6.4,'democratic'],
+      ['SLE','694','獅子山','Sierra Leone','🇸🇱','Africa',-11.8,8.5,'democratic'],
+      ['GIN','324','幾內亞','Guinea','🇬🇳','Africa',-9.7,9.9,'authoritarian'],
+      ['GNB','624','幾內亞比索','Guinea-Bissau','🇬🇼','Africa',-15.2,11.8,'hybrid'],
+      ['SEN','686','塞內加爾','Senegal','🇸🇳','Africa',-14.5,14.5,'democratic'],
+      ['GMB','270','甘比亞','Gambia','🇬🇲','Africa',-15.3,13.4,'democratic'],
+      ['CPV','132','維德角','Cabo Verde','🇨🇻','Africa',-23.6,15.1,'democratic'],
+      ['STP','678','聖多美普林西比','Sao Tome','🇸🇹','Africa',6.6,0.2,'democratic'],
+      ['AGO','024','安哥拉','Angola','🇦🇴','Africa',17.9,-11.2,'authoritarian'],
+      ['ZMB','894','尚比亞','Zambia','🇿🇲','Africa',27.8,-13.1,'democratic'],
+      ['ZWE','716','辛巴威','Zimbabwe','🇿🇼','Africa',29.2,-19.0,'authoritarian'],
+      ['MWI','454','馬拉威','Malawi','🇲🇼','Africa',34.3,-13.3,'democratic'],
+      ['MOZ','508','莫三比克','Mozambique','🇲🇿','Africa',35.5,-18.7,'hybrid'],
+      ['MDG','450','馬達加斯加','Madagascar','🇲🇬','Africa',46.9,-18.8,'hybrid'],
+      ['COM','174','葛摩','Comoros','🇰🇲','Africa',43.3,-11.6,'hybrid'],
+      ['MUS','480','模里西斯','Mauritius','🇲🇺','Africa',57.6,-20.3,'democratic'],
+      ['SYC','690','塞席爾','Seychelles','🇸🇨','Africa',55.5,-4.7,'democratic'],
+      ['BWA','072','波札那','Botswana','🇧🇼','Africa',24.7,-22.3,'democratic'],
+      ['NAM','516','納米比亞','Namibia','🇳🇦','Africa',18.5,-22.9,'democratic'],
+      ['ZAF','710','南非','South Africa','🇿🇦','Africa',22.9,-30.6,'democratic'],
+      ['LSO','426','賴索托','Lesotho','🇱🇸','Africa',28.2,-29.6,'democratic'],
+      ['SWZ','748','史瓦帝尼','Eswatini','🇸🇿','Africa',31.5,-26.5,'authoritarian'],
+      ['USA','840','美國','United States','🇺🇸','Americas',-98.6,39.8,'democratic'],
+      ['CAN','124','加拿大','Canada','🇨🇦','Americas',-106.3,56.1,'democratic'],
+      ['MEX','484','墨西哥','Mexico','🇲🇽','Americas',-102.6,23.6,'democratic'],
+      ['GTM','320','瓜地馬拉','Guatemala','🇬🇹','Americas',-90.2,15.8,'democratic'],
+      ['BLZ','084','貝里斯','Belize','🇧🇿','Americas',-88.5,17.2,'democratic'],
+      ['HND','340','宏都拉斯','Honduras','🇭🇳','Americas',-86.2,15.2,'hybrid'],
+      ['SLV','222','薩爾瓦多','El Salvador','🇸🇻','Americas',-88.9,13.8,'hybrid'],
+      ['NIC','558','尼加拉瓜','Nicaragua','🇳🇮','Americas',-85.2,12.9,'authoritarian'],
+      ['CRI','188','哥斯大黎加','Costa Rica','🇨🇷','Americas',-83.8,9.7,'democratic'],
+      ['PAN','591','巴拿馬','Panama','🇵🇦','Americas',-80.8,8.5,'democratic'],
+      ['CUB','192','古巴','Cuba','🇨🇺','Americas',-77.8,21.5,'authoritarian'],
+      ['JAM','388','牙買加','Jamaica','🇯🇲','Americas',-77.3,18.1,'democratic'],
+      ['HTI','332','海地','Haiti','🇭🇹','Americas',-72.3,19.0,'hybrid'],
+      ['DOM','214','多明尼加','Dominican Rep.','🇩🇴','Americas',-70.2,18.7,'democratic'],
+      ['BHS','044','巴哈馬','Bahamas','🇧🇸','Americas',-77.4,25.0,'democratic'],
+      ['BRB','052','巴貝多','Barbados','🇧🇧','Americas',-59.5,13.2,'democratic'],
+      ['TTO','780','千里達','Trinidad & Tobago','🇹🇹','Americas',-61.2,10.7,'democratic'],
+      ['DMA','212','多米尼克','Dominica','🇩🇲','Americas',-61.4,15.4,'democratic'],
+      ['GRD','308','格瑞那達','Grenada','🇬🇩','Americas',-61.7,12.1,'democratic'],
+      ['KNA','659','聖克里斯多福','Saint Kitts','🇰🇳','Americas',-62.8,17.4,'democratic'],
+      ['LCA','662','聖露西亞','Saint Lucia','🇱🇨','Americas',-61.0,13.9,'democratic'],
+      ['VCT','670','聖文森','Saint Vincent','🇻🇨','Americas',-61.2,13.2,'democratic'],
+      ['ATG','028','安地卡及巴布達','Antigua & Barbuda','🇦🇬','Americas',-61.8,17.1,'democratic'],
+      ['COL','170','哥倫比亞','Colombia','🇨🇴','Americas',-74.3,4.6,'democratic'],
+      ['VEN','862','委內瑞拉','Venezuela','🇻🇪','Americas',-66.6,6.4,'authoritarian'],
+      ['GUY','328','蓋亞那','Guyana','🇬🇾','Americas',-58.9,4.9,'democratic'],
+      ['SUR','740','蘇利南','Suriname','🇸🇷','Americas',-56.0,3.9,'democratic'],
+      ['ECU','218','厄瓜多','Ecuador','🇪🇨','Americas',-78.2,-1.8,'democratic'],
+      ['PER','604','秘魯','Peru','🇵🇪','Americas',-75.0,-9.2,'democratic'],
+      ['BRA','076','巴西','Brazil','🇧🇷','Americas',-51.9,-14.2,'democratic'],
+      ['BOL','068','玻利維亞','Bolivia','🇧🇴','Americas',-63.6,-16.3,'hybrid'],
+      ['PRY','600','巴拉圭','Paraguay','🇵🇾','Americas',-58.4,-23.4,'democratic'],
+      ['URY','858','烏拉圭','Uruguay','🇺🇾','Americas',-55.8,-32.5,'democratic'],
+      ['CHL','152','智利','Chile','🇨🇱','Americas',-71.5,-35.7,'democratic'],
+      ['ARG','032','阿根廷','Argentina','🇦🇷','Americas',-63.6,-38.4,'democratic'],
+      ['AUS','036','澳洲','Australia','🇦🇺','Oceania',133.8,-25.3,'democratic'],
+      ['NZL','554','紐西蘭','New Zealand','🇳🇿','Oceania',174.9,-40.9,'democratic'],
+      ['PNG','598','巴布亞紐幾內亞','Papua New Guinea','🇵🇬','Oceania',143.9,-6.3,'democratic'],
+      ['FJI','242','斐濟','Fiji','🇫🇯','Oceania',178.1,-17.7,'democratic'],
+      ['SLB','090','索羅門群島','Solomon Islands','🇸🇧','Oceania',160.2,-9.6,'democratic'],
+      ['VUT','548','萬那杜','Vanuatu','🇻🇺','Oceania',166.9,-15.4,'democratic'],
+      ['WSM','882','薩摩亞','Samoa','🇼🇸','Oceania',-172.1,-13.8,'democratic'],
+      ['TON','776','東加','Tonga','🇹🇴','Oceania',-175.2,-21.2,'democratic'],
+      ['KIR','296','吉里巴斯','Kiribati','🇰🇮','Oceania',-168.7,-3.4,'democratic'],
+      ['FSM','583','密克羅尼西亞','Micronesia','🇫🇲','Oceania',150.6,7.4,'democratic'],
+      ['MHL','584','馬紹爾群島','Marshall Islands','🇲🇭','Oceania',171.2,7.1,'democratic'],
+      ['PLW','585','帛琉','Palau','🇵🇼','Oceania',134.6,7.5,'democratic'],
+      ['NRU','520','諾魯','Nauru','🇳🇷','Oceania',166.9,-0.5,'democratic'],
+      ['TUV','798','吐瓦魯','Tuvalu','🇹🇻','Oceania',179.2,-7.1,'democratic']
+    ];
+
+    var WORLD_LAND_PATHS = [
+      /* 北美大陸 */
+      'M39,69 L108,58 L185,55 L236,61 L282,78 L319,83 L353,117 L306,133 L289,153 L275,181 L250,169 L231,178 L233,197 L258,192 L278,228 L252,226 L208,194 L189,172 L161,144 L153,117 L125,92 L50,94 Z',
+      /* 格陵蘭與加勒比 */
+      'M306,39 L356,22 L450,25 L444,56 L375,83 L347,67 Z',
+      'M264,189 L294,194 L292,192 L267,186 Z',
+      /* 南美大陸 */
+      'M283,225 L328,222 L361,250 L403,267 L394,292 L381,314 L353,344 L317,375 L311,403 L292,378 L303,333 L303,300 L275,264 L283,244 Z',
+      /* 歐洲・北歐・英倫・冰島 */
+      'M475,147 L475,131 L489,117 L506,108 L528,100 L528,92 L553,100 L572,86 L597,58 L667,56 L667,111 L611,133 L578,136 L564,147 L550,139 L533,133 L525,128 L508,133 L494,150 Z',
+      'M514,83 L533,67 L572,53 L589,61 L561,81 L550,94 L531,89 Z',
+      'M483,111 L486,97 L489,89 L494,89 L503,106 Z',
+      'M472,106 L478,97 L483,100 L483,106 Z',
+      'M433,72 L447,67 L461,69 L456,75 Z',
+      /* 非洲與馬達加斯加 */
+      'M472,164 L483,153 L528,147 L569,164 L592,164 L619,217 L642,219 L614,256 L611,292 L597,317 L578,342 L550,344 L533,297 L525,256 L525,239 L500,236 L478,236 L453,208 L456,192 Z',
+      'M622,319 L631,292 L639,286 L636,308 L628,319 Z',
+      /* 亞洲大陸 */
+      'M667,56 L736,47 L833,47 L931,56 L994,67 L950,89 L939,106 L889,94 L875,128 L858,153 L850,144 L839,139 L839,164 L828,183 L803,192 L803,219 L786,247 L775,228 L769,203 L747,189 L722,222 L714,228 L700,189 L672,181 L650,178 L664,189 L647,206 L619,214 L597,164 L575,144 L606,133 L644,128 L667,111 Z',
+      /* 日本・台灣・菲律賓・東南亞群島 */
+      'M861,164 L878,156 L892,147 L900,128 L889,133 L878,150 L864,156 Z',
+      'M834,189 L838,180 L837,188 Z',
+      'M836,200 L847,217 L850,231 L839,231 L833,211 Z',
+      'M764,236 L792,267 L786,267 L764,242 Z',
+      'M794,267 L817,272 L817,275 L794,269 Z',
+      'M803,247 L828,233 L831,256 L811,258 Z',
+      'M867,256 L892,258 L917,278 L894,275 L872,261 Z',
+      /* 澳洲與紐西蘭 */
+      'M817,311 L842,297 L867,283 L894,281 L906,300 L925,325 L917,353 L889,356 L864,339 L839,344 L819,344 Z',
+      'M964,378 L981,364 L994,353 L983,350 L975,369 Z'
+    ];
+
+    var QUICK_ISOS = ['TWN','USA','GBR','JPN','CHN','PRK','FRA','DEU','RUS'];
+
+    var COUNTRY_BY_ISO = {};
+    var COUNTRY_BY_NUM = {};
+    var COUNTRY_LIST = [];
+    for (var ci = 0; ci < COUNTRIES_RAW.length; ci++) {
+      var r = COUNTRIES_RAW[ci];
+      var co = { iso: r[0], num: r[1], name: r[2], en: r[3], flag: r[4], region: r[5], lon: r[6], lat: r[7], regime: r[8] };
+      COUNTRY_LIST.push(co);
+      COUNTRY_BY_ISO[co.iso] = co;
+      if (co.num && co.num !== '-99') COUNTRY_BY_NUM[co.num] = co;
+    }
+
+    var AVATARS = ['🎖️', '🚀', '🌍', '🦅', '🛡️', '⚓', '⚡', '👑'];
+    var REGIME_LABEL = { democratic: '民主體制', hybrid: '混合體制', authoritarian: '極權體制' };
+    var TREATY_DEFS = [
+      { key: 'diplomatic', name: '正式建交', icon: '🤝', relGain: 22 },
+      { key: 'trade', name: '經貿協定', icon: '💹', relGain: 16 },
+      { key: 'nap', name: '互不侵犯', icon: '🕊️', relGain: 14 },
+      { key: 'defense', name: '防禦同盟', icon: '🛡️', relGain: 28 },
+      { key: 'noNuke', name: '不用核武條約', icon: '☮️', relGain: 20 }
+    ];
+    var BUY_DEFS = [
+      { key: 'army', name: '常規陸軍兵團', unit: '+20,000 人', cost: 1200, qty: 20000, icon: '🪖', techReq: null },
+      { key: 'tanks', name: '主戰裝甲坦克', unit: '+40 輛', cost: 1400, qty: 40, icon: '🚜', techReq: null },
+      { key: 'jets', name: '多用途戰鬥機', unit: '+20 架', cost: 1800, qty: 20, icon: '✈️', techReq: null },
+      { key: 'ships', name: '驅逐艦隊', unit: '+8 艘', cost: 2000, qty: 8, icon: '🚢', techReq: null },
+      { key: 'missiles', name: '戰術彈道飛彈', unit: '+15 枚', cost: 1600, qty: 15, icon: '🚀', techReq: null },
+      { key: 'aa', name: '防空攔截系統', unit: '+12 套', cost: 1500, qty: 12, icon: '🛡️', techReq: null },
+      { key: 'nukes', name: '戰略核彈頭', unit: '+1 枚', cost: 3500, qty: 1, icon: '☢️', techReq: null },
+      { key: 'drones', name: 'AI 無人機蜂群', unit: '+30 架次', cost: 2100, qty: 30, icon: '🛸', techReq: 'droneTech' },
+      { key: 'hypersonic', name: '極音速巡弋飛彈', unit: '+10 枚', cost: 2800, qty: 10, icon: '🌠', techReq: 'hyperTech' },
+      { key: 'aegis', name: '神盾核動力驅逐艦', unit: '+4 艘', cost: 3200, qty: 4, icon: '⚓', techReq: 'aegisTech' },
+      { key: 'bombers', name: '隱形戰略轟炸機', unit: '+6 架', cost: 3600, qty: 6, icon: '🦇', techReq: 'stealthTech' }
+    ];
+    var TECH_DEFS = [
+      { key: 'droneTech', name: 'AI 無人機蜂群科技', icon: '🛸', desc: '解鎖無人機蜂群打擊，降低被攔截機率。', costs: [1800, 3200, 5000] },
+      { key: 'hyperTech', name: '極音速飛彈引擎', icon: '🌠', desc: '解鎖極音速巡弋飛彈，高速突防難以攔截。', costs: [2200, 3800, 5800] },
+      { key: 'aegisTech', name: '神盾核動力軍艦', icon: '⚓', desc: '解鎖神盾艦隊，提供遠洋打擊與區域防空。', costs: [2400, 4000, 6200] },
+      { key: 'laserTech', name: '高空雷射反導系統', icon: '🔋', desc: '大幅提升自動防衛與飛彈攔截成功率。', costs: [2000, 3600, 5400] },
+      { key: 'stealthTech', name: '隱形戰略轟炸機', icon: '🦇', desc: '解鎖匿蹤重轟，造成高穿透重創傷害。', costs: [2600, 4400, 6800] },
+      { key: 'satTech', name: '軌道偵察裝甲衛星', icon: '🛰️', desc: '全軍所有打擊武器威力提升 +12%/階。', costs: [2500, 4200, 6500] }
+    ];
+    var GIFT_ITEMS = [
+      { key: 'army', name: '陸軍部隊', step: 10000, icon: '🪖' },
+      { key: 'tanks', name: '坦克', step: 20, icon: '🚜' },
+      { key: 'jets', name: '戰機', step: 10, icon: '✈️' },
+      { key: 'ships', name: '艦艇', step: 4, icon: '🚢' },
+      { key: 'missiles', name: '飛彈', step: 8, icon: '🚀' },
+      { key: 'aa', name: '防空系統', step: 6, icon: '🛡️' },
+      { key: 'nukes', name: '核彈頭', step: 1, icon: '☢️' },
+      { key: 'drones', name: 'AI 無人機', step: 10, icon: '🛸' },
+      { key: 'hypersonic', name: '極音速飛彈', step: 5, icon: '🌠' },
+      { key: 'aegis', name: '神盾艦', step: 2, icon: '⚓' },
+      { key: 'bombers', name: '隱形轟炸機', step: 2, icon: '🦇' }
+    ];
+    var ELECTION_POOL = [
+      { name: '林志遠・經濟復興派', desc: '國防預算 +$2,500M，民意 +10%', fn: function (n) { n.money += 2500; n.support = clamp(n.support + 10, 0, 100); } },
+      { name: '陳國威・國防強軍派', desc: '飛彈 +20、坦克 +40、防空 +10', fn: function (n) { n.missiles += 20; n.tanks += 40; n.aa += 10; } },
+      { name: '蘇雅涵・和平外交派', desc: 'HP +180、民意 +14%、預算 +$1,200M', fn: function (n) { n.hp = Math.min(n.maxHp, n.hp + 180); n.support = clamp(n.support + 14, 0, 100); n.money += 1200; } }
+    ];
+    var UN_RESOLUTIONS = [
+      { id: 'ceasefire', name: '🕊️ 全球維和停火令', desc: '所有交戰國立即停戰並修復 HP +120。', cost: 800 },
+      { id: 'nonuke', name: '☮️ 全球禁止核武公約', desc: '締結會員禁核共識（動核將遭到嚴厲譴責）。', cost: 1000 },
+      { id: 'aid', name: '💰 國際人道建設補助', desc: '為我國與會員帶來 +$1,500M 重建資金。', cost: 1200 },
+      { id: 'sanction', name: '⛔ 懲罰性國際制裁', desc: '削減所有敵對國資金 $2,000M 並施加制裁。', cost: 900 }
+    ];
+
+    /* ==================== 4. 狀態管理與全新鎖定鍵（確保所有國家預設皆未被選取） ==================== */
+    var LS_ACCOUNTS = 'wwg_gift_v1_accounts';
+    var LS_LOCKED = 'wwg_gift_v1_locks';
+    var LS_SAVE_PFX = 'wwg_gift_v1_save_';
+    var BC_NAME = 'wwg_gift_v1_sync';
+
+    var state = {
+      account: null,
+      playerIso: null,
+      day: 1,
+      nations: {},
+      selectedIso: null,
+      tgtTab: 'attack',
+      inbox: [],
+      inboxFilter: 'all',
+      logs: [],
+      shopTab: 'buy',
+      un: { founded: false, founderIso: null, members: [], globalNoNuke: false },
+      autoDef: { enabled: true, onArmy: 'army_missile', onAir: 'missile', onMissile: 'missile', onNuke: 'nuke', custom: {}, whitelist: {} },
+      online: {
+        peer: null,
+        conns: [],
+        isHost: false,
+        roomId: '',
+        status: '離線（本機多分頁已自動開啟）',
+        remoteTaken: {},
+        seenIds: {}
+      },
+      battleCount: 0,
+      casualties: 0,
+      lastElectionDay: 0,
+      nextId: 1
+    };
+    var autoDayTimer = null;
+    var restBusy = false;
+    var bc = null;
+    var selectedAvatar = AVATARS[0];
+    var pendingPinAccount = null;
+
+    function makeNation(c) {
+      var m = isSpecial(c.iso) ? 1.9 : 1.0;
+      var maxHp = Math.round(1000 * m);
+      return {
+        iso: c.iso, num: c.num, name: c.name, en: c.en, flag: c.flag,
+        region: c.region, lon: c.lon, lat: c.lat, regime: c.regime,
+        hp: maxHp, maxHp: maxHp,
+        money: Math.round(10000 * m),
+        army: Math.round(100000 * m),
+        tanks: Math.round(200 * m),
+        jets: Math.round(100 * m),
+        ships: Math.round(40 * m),
+        missiles: Math.round(50 * m),
+        aa: Math.round(30 * m),
+        nukes: isSpecial(c.iso) ? 6 : 3,
+        drones: 0, hypersonic: 0, aegis: 0, bombers: 0,
+        tech: { droneTech: 0, hyperTech: 0, aegisTech: 0, laserTech: 0, stealthTech: 0, satTech: 0 },
+        support: 75, relation: 0, atWarWith: [],
+        treaties: { diplomatic: false, trade: false, nap: false, defense: false, noNuke: false },
+        sanctioned: false, occupiedBy: null, recon: false, surrendered: false
+      };
+    }
+    function initAllNations() {
+      state.nations = {};
+      for (var i = 0; i < COUNTRY_LIST.length; i++) {
+        state.nations[COUNTRY_LIST[i].iso] = makeNation(COUNTRY_LIST[i]);
+      }
+      state.inbox = [];
+      state.logs = [];
+      state.day = 1;
+      state.battleCount = 0;
+      state.casualties = 0;
+      state.lastElectionDay = 0;
+      state.un = { founded: false, founderIso: null, members: [], globalNoNuke: false };
+    }
+    function getPlayer() { return state.playerIso ? state.nations[state.playerIso] : null; }
+    /* 對外顯示維持完全公平中立，不向其他國家揭露任何特定國家差異 */
+    function getViewStats(n) {
+      if (!n) return { hp: 0, maxHp: 1000, money: 0, army: 0, tanks: 0, jets: 0, ships: 0, missiles: 0, aa: 0, nukes: 0 };
+      if (state.playerIso === n.iso || !isSpecial(n.iso)) return n;
+      var s = 1 / 1.9;
+      return {
+        hp: Math.round(n.hp * s), maxHp: 1000, money: Math.round(n.money * s),
+        army: Math.round(n.army * s), tanks: Math.round(n.tanks * s),
+        jets: Math.round(n.jets * s), ships: Math.round(n.ships * s),
+        missiles: Math.round(n.missiles * s), aa: Math.round(n.aa * s),
+        nukes: Math.min(3, Math.max(0, Math.round(n.nukes * 0.5))),
+        drones: n.drones, hypersonic: n.hypersonic, aegis: n.aegis, bombers: n.bombers
+      };
+    }
+
+    /* ==================== 5. 帳號管理・鎖定・獨立存檔 ==================== */
+    function getAccounts() {
+      var list = safeGetJSON(LS_ACCOUNTS, null);
+      if (!Array.isArray(list) || !list.length) {
+        list = [
+          { id: 'acc_alpha', name: '指揮官 Alpha', username: 'alpha', avatar: '🎖️', pin: '' },
+          { id: 'acc_nova', name: '戰略家 Nova', username: 'nova', avatar: '🚀', pin: '' },
+          { id: 'acc_lin', name: '外交官 Lin', username: 'lin', avatar: '🌍', pin: '' }
+        ];
+        safeSetJSON(LS_ACCOUNTS, list);
+      }
+      return list;
+    }
+    function saveAccounts(list) { safeSetJSON(LS_ACCOUNTS, list); }
+    function getTakenMap() {
+      var raw = safeGetJSON(LS_LOCKED, {});
+      if (!raw || typeof raw !== 'object') raw = {};
+      var merged = objCopy(raw);
+      var rks = Object.keys(state.online.remoteTaken || {});
+      for (var i = 0; i < rks.length; i++) merged[rks[i]] = state.online.remoteTaken[rks[i]];
+      return merged;
+    }
+    function claimIsoLock(iso, ownerId) {
+      var raw = safeGetJSON(LS_LOCKED, {});
+      if (!raw || typeof raw !== 'object') raw = {};
+      var ks = Object.keys(raw);
+      for (var i = 0; i < ks.length; i++) {
+        if (raw[ks[i]] === ownerId) delete raw[ks[i]];
+      }
+      raw[iso] = ownerId;
+      safeSetJSON(LS_LOCKED, raw);
+      broadcastNet({ type: 'CLAIM_ISO', iso: iso, owner: ownerId });
+    }
+    function saveGame() {
+      if (!state.account || state.account.isGuest || !state.playerIso) return;
+      safeSetJSON(LS_SAVE_PFX + state.account.id, {
+        v: 1, playerIso: state.playerIso, day: state.day,
+        nations: state.nations,
+        inbox: state.inbox.slice(0, 80),
+        logs: state.logs.slice(0, 40),
+        un: state.un, autoDef: state.autoDef,
+        battleCount: state.battleCount, casualties: state.casualties,
+        lastElectionDay: state.lastElectionDay
+      });
+    }
+    function loadSave(accId) {
+      var d = safeGetJSON(LS_SAVE_PFX + accId, null);
+      return (d && d.playerIso && COUNTRY_BY_ISO[d.playerIso]) ? d : null;
+    }
+    function applySave(d) {
+      initAllNations();
+      state.playerIso = d.playerIso;
+      state.day = Number(d.day) || 1;
+      if (d.nations && typeof d.nations === 'object') {
+        var ks = Object.keys(d.nations);
+        for (var i = 0; i < ks.length; i++) {
+          var iso = ks[i];
+          if (state.nations[iso] && d.nations[iso]) {
+            var base = state.nations[iso];
+            var src = d.nations[iso];
+            var merged = objCopy(base);
+            var sks = Object.keys(src);
+            for (var j = 0; j < sks.length; j++) merged[sks[j]] = src[sks[j]];
+            merged.treaties = objCopy(base.treaties);
+            if (src.treaties) {
+              var tks = Object.keys(src.treaties);
+              for (var t = 0; t < tks.length; t++) merged.treaties[tks[t]] = src.treaties[tks[t]];
+            }
+            merged.tech = objCopy(base.tech);
+            if (src.tech) {
+              var cks = Object.keys(src.tech);
+              for (var c = 0; c < cks.length; c++) merged.tech[cks[c]] = src.tech[cks[c]];
+            }
+            merged.atWarWith = Array.isArray(src.atWarWith) ? src.atWarWith : [];
+            state.nations[iso] = merged;
+          }
+        }
+      }
+      state.inbox = Array.isArray(d.inbox) ? d.inbox : [];
+      state.logs = Array.isArray(d.logs) ? d.logs : [];
+      if (d.un) state.un = d.un;
+      if (d.autoDef) state.autoDef = d.autoDef;
+      state.battleCount = Number(d.battleCount) || 0;
+      state.casualties = Number(d.casualties) || 0;
+      state.lastElectionDay = Number(d.lastElectionDay) || 0;
+    }
+
+    /* ==================== 6. 戰報・收件箱・提示 ==================== */
+    function toast(msg, kind) {
+      var box = el('toast-box');
+      if (!box) return;
+      var d = document.createElement('div');
+      d.className = 'toast-item' + (kind === 'ok' ? ' toast-ok' : (kind === 'warn' ? ' toast-warn' : (kind === 'err' ? ' toast-err' : '')));
+      d.textContent = msg;
+      box.appendChild(d);
+      setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 3400);
+    }
+    function pushLog(text, tone) {
+      state.logs.unshift({ id: state.nextId++, day: state.day, time: nowTime(), text: text, tone: tone || 'info' });
+      if (state.logs.length > 50) state.logs.length = 50;
+      renderDockLog();
+    }
+    function addInbox(item) {
+      var obj = objCopy(item);
+      obj.id = 'm_' + Date.now() + '_' + (state.nextId++);
+      obj.day = state.day;
+      obj.time = nowTime();
+      if (typeof obj.read === 'undefined') obj.read = false;
+      if (typeof obj.claimed === 'undefined') obj.claimed = false;
+      if (typeof obj.resolved === 'undefined') obj.resolved = false;
+      state.inbox.unshift(obj);
+      if (state.inbox.length > 90) state.inbox.length = 90;
+      updateInboxBadge();
+      return obj;
+    }
+    function updateInboxBadge() {
+      var n = 0;
+      for (var i = 0; i < state.inbox.length; i++) {
+        var m = state.inbox[i];
+        if (!m.read || (m.kind === 'gift' && !m.claimed)) n++;
+      }
+      var bd = el('inbox-badge');
+      if (!bd) return;
+      if (n > 0) { bd.textContent = n > 99 ? '99+' : String(n); showEl('inbox-badge', 'flex'); }
+      else hideEl('inbox-badge');
+    }
+    function seedOpeningEvents() {
+      var p = getPlayer();
+      if (!p) return;
+      var pairs = [['USA','JPN','防禦同盟'],['USA','KOR','正式建交'],['FRA','DEU','經貿協定'],['CHN','RUS','經貿協定'],['AUS','NZL','正式建交']];
+      for (var i = 0; i < pairs.length; i++) {
+        var a = state.nations[pairs[i][0]], b = state.nations[pairs[i][1]];
+        if (a && b) {
+          addInbox({
+            kind: 'diplo',
+            title: a.flag + ' ' + a.name + ' ↔ ' + b.flag + ' ' + b.name + ' 簽署「' + pairs[i][2] + '」',
+            body: '雙方代表於國際峰會正式簽署並對外公告。',
+            isoA: a.iso, isoB: b.iso, read: true
+          });
+        }
+      }
+      var donor = state.playerIso === 'CHE' ? state.nations.NOR : state.nations.CHE;
+      addInbox({
+        kind: 'gift',
+        title: '🎁 開局友好軍援賀禮（來自 ' + donor.flag + ' ' + donor.name + '）',
+        body: '祝賀貴國指揮官就職！請於收件箱領取補給武器。',
+        fromIso: donor.iso, toIso: p.iso,
+        gift: { tanks: 15, missiles: 10, aa: 5 },
+        read: false, claimed: false
+      });
+      pushLog('📡 全球戰略網已連線！統帥國家：' + p.flag + ' ' + p.name, 'ok');
+    }
+
+    /* ==================== 7. 戰爭・外交・贈武・商店・聯合國核心 ==================== */
+    function setWar(aIso, bIso, active) {
+      var a = state.nations[aIso], b = state.nations[bIso];
+      if (!a || !b || aIso === bIso) return;
+      var ai = a.atWarWith.indexOf(bIso), bi = b.atWarWith.indexOf(aIso);
+      if (active) {
+        if (ai === -1) a.atWarWith.push(bIso);
+        if (bi === -1) b.atWarWith.push(aIso);
+      } else {
+        if (ai !== -1) a.atWarWith.splice(ai, 1);
+        if (bi !== -1) b.atWarWith.splice(bi, 1);
+      }
+    }
+    function calcIncome(n) {
+      var base = 1000;
+      if (n.regime === 'democratic') base += 150;
+      if (n.regime === 'authoritarian') base += 200;
+      var occ = 0, trade = 0;
+      for (var i = 0; i < COUNTRY_LIST.length; i++) {
+        var o = state.nations[COUNTRY_LIST[i].iso];
+        if (o.occupiedBy === n.iso) occ++;
+        if (o.treaties && o.treaties.trade) trade++;
+      }
+      return base + occ * 600 + trade * 150;
+    }
+    function calcDefcon() {
+      var p = getPlayer();
+      if (!p) return 5;
+      var w = p.atWarWith.length;
+      if (w >= 3 || p.hp < p.maxHp * 0.3) return 1;
+      if (w >= 2 || p.hp < p.maxHp * 0.55) return 2;
+      if (w === 1) return 3;
+      return state.un.globalNoNuke ? 5 : 4;
+    }
+    function checkBreakNoNuke(targetIso) {
+      var p = getPlayer(), t = state.nations[targetIso];
+      if (!p || !t) return;
+      if (t.treaties.noNuke || state.un.globalNoNuke) {
+        t.treaties.noNuke = false;
+        p.support = clamp(p.support - 18, 0, 100);
+        t.relation = clamp(t.relation - 55, -100, 100);
+        addInbox({
+          kind: 'diplo',
+          title: '⚠️ 破約警告：' + p.flag + ' ' + p.name + ' 違反不用核武條約',
+          body: '對 ' + t.flag + ' ' + t.name + ' 發動核打擊，遭國際社會強烈譴責，民意 -18%。',
+          isoA: p.iso, isoB: t.iso
+        });
+        pushLog('⚠️ 已破除不用核武條約，國際譴責！', 'err');
+        toast('⚠️ 已破除不用核武條約！', 'warn');
+      }
+    }
+    function executeAttack(targetIso, mode) {
+      var p = getPlayer(), def = state.nations[targetIso];
+      if (!p || !def || targetIso === p.iso) return;
+      if (def.occupiedBy === p.iso) { toast('該國已經是您的佔領領土！', 'warn'); return; }
+      var cfgMap = {
+        army: { field: 'army', qty: 12000, dmg: 95, label: '陸軍進攻', color: '#38bdf8', sfx: 'missile' },
+        tanks: { field: 'tanks', qty: 20, dmg: 120, label: '裝甲突擊', color: '#60a5fa', sfx: 'missile' },
+        air: { field: 'jets', qty: 15, dmg: 145, label: '海空打擊', color: '#818cf8', sfx: 'missile' },
+        missile: { field: 'missiles', qty: 10, dmg: 190, label: '飛彈齊射', color: '#fb923c', sfx: 'missile' },
+        nuke: { field: 'nukes', qty: 1, dmg: 460, label: '核彈打擊', color: '#ef4444', sfx: 'nuke' },
+        drones: { field: 'drones', qty: 10, dmg: 185, label: 'AI 無人機蜂群', color: '#2dd4bf', sfx: 'missile' },
+        hypersonic: { field: 'hypersonic', qty: 5, dmg: 265, label: '極音速飛彈', color: '#facc15', sfx: 'missile' },
+        aegis: { field: 'aegis', qty: 2, dmg: 230, label: '神盾艦齊射', color: '#38bdf8', sfx: 'missile' },
+        bombers: { field: 'bombers', qty: 3, dmg: 310, label: '隱形轟炸機', color: '#c084fc', sfx: 'missile' }
+      };
+      var c = cfgMap[mode];
+      if (!c) return;
+      if ((p[c.field] || 0) < c.qty) {
+        sfx.play('err');
+        toast(c.label + ' 庫存不足！請至「🛒 商店」購買或研發', 'err');
+        return;
+      }
+      p[c.field] -= c.qty;
+      setWar(p.iso, def.iso, true);
+      def.relation = clamp(def.relation - 30, -100, 100);
+      if (mode === 'nuke') checkBreakNoNuke(def.iso);
+
+      var intc = clamp(def.aa * 0.65 + (def.tech.laserTech || 0) * 8, 0, 48);
+      if (mode === 'hypersonic' || mode === 'bombers') intc *= 0.3;
+      if (mode === 'drones') intc *= 0.55;
+      if (mode === 'nuke') intc *= 0.2;
+      if (mode === 'army' || mode === 'tanks') intc = 0;
+      var intercepted = Math.random() * 100 < intc;
+      var bonus = 1 + (p.tech.satTech || 0) * 0.12;
+      var dmg = Math.round(c.dmg * bonus * (0.88 + Math.random() * 0.24) * (intercepted ? 0.35 : 1));
+      def.hp = Math.max(0, def.hp - dmg);
+      var loss = Math.round(dmg * 110);
+      def.army = Math.max(0, def.army - loss);
+      state.battleCount++;
+      state.casualties += loss;
+
+      sfx.play(c.sfx);
+      spawnArc(p.iso, def.iso, c.color, mode === 'nuke' ? 3.8 : 2.3);
+      setTimeout(function () { spawnBlast(def.iso, mode === 'nuke' ? 'nuke' : 'hit'); }, 300);
+      if (mode === 'nuke') triggerNukeFX();
+
+      var shownDmg = isSpecial(def.iso) ? Math.round(dmg / 1.9) : dmg;
+      pushLog(p.flag + ' ' + p.name + ' 以「' + c.label + '」打擊 ' + def.flag + ' ' + def.name + ' -' + shownDmg + ' HP' + (intercepted ? '（部分攔截）' : ''), mode === 'nuke' ? 'err' : 'warn');
+      toast(c.label + ' 命中 ' + def.name + ' -' + shownDmg + ' HP', mode === 'nuke' ? 'warn' : 'ok');
+      broadcastNet({ type: 'ATTACK', fromIso: p.iso, toIso: def.iso, mode: mode, dmg: shownDmg });
+
+      if (def.hp <= 0) occupyNation(def.iso, true);
+      else if (mode !== 'army' && Math.random() < 0.55) {
+        setTimeout(function () { aiCounter(def.iso); }, 950);
+      }
+      renderAll();
+      saveGame();
+    }
+    function aiCounter(atkIso) {
+      var p = getPlayer(), atk = state.nations[atkIso];
+      if (!p || !atk || atk.occupiedBy === p.iso || atk.hp <= 0 || p.atWarWith.indexOf(atkIso) === -1) return;
+      var blocked = Math.random() * 100 < clamp(p.aa * 0.8 + (p.tech.laserTech || 0) * 10, 0, 62);
+      var dmg = Math.round((45 + Math.random() * 65) * (blocked ? 0.35 : 1));
+      p.hp = Math.max(0, p.hp - dmg);
+      spawnArc(atk.iso, p.iso, '#f43f5e', 2.2);
+      setTimeout(function () { spawnBlast(p.iso, 'hit'); }, 300);
+      pushLog('🚨 ' + atk.flag + ' ' + atk.name + ' 反擊我方 -' + dmg + ' HP' + (blocked ? '（反導攔截成功）' : ''), 'err');
+      runAutoDefense(atk.iso, 'missile');
+      renderAll();
+    }
+    function occupyNation(targetIso, auto) {
+      var p = getPlayer(), t = state.nations[targetIso];
+      if (!p || !t || targetIso === p.iso) return;
+      if (!auto) {
+        var viewHp = getViewStats(t).hp;
+        if (viewHp > 250) { toast('須先將敵國 HP 打至 250 以下才可派兵佔領！', 'warn'); return; }
+        if (p.army < 15000) { toast('派兵佔領需要 15,000 兵力！', 'err'); return; }
+        p.army -= 15000;
+      }
+      t.occupiedBy = p.iso;
+      t.hp = Math.max(80, t.hp);
+      setWar(p.iso, t.iso, false);
+      p.money += 1800;
+      sfx.play('buy');
+      addInbox({ kind: 'diplo', title: '🚩 成功佔領：' + p.flag + ' ' + p.name + ' 控制 ' + t.flag + ' ' + t.name, body: '繳獲戰備資金 $1,800M，今後每日額外稅收 +$600M。', isoA: p.iso, isoB: t.iso });
+      pushLog('🚩 已佔領 ' + t.flag + ' ' + t.name + '！（每日稅收 +$600M）', 'ok');
+      toast('🚩 成功佔領 ' + t.name + '！+$1,800M', 'ok');
+      broadcastNet({ type: 'OCCUPY', fromIso: p.iso, toIso: t.iso });
+      renderAll();
+      saveGame();
+    }
+    function releaseNation(targetIso) {
+      var p = getPlayer(), t = state.nations[targetIso];
+      if (!p || !t || t.occupiedBy !== p.iso) return;
+      t.occupiedBy = null; t.relation = 40; t.treaties.diplomatic = true;
+      p.support = clamp(p.support + 8, 0, 100);
+      addInbox({ kind: 'diplo', title: '🕊️ 釋放獨立：' + t.flag + ' ' + t.name + ' 重獲主權', body: '已與 ' + p.flag + ' ' + p.name + ' 建立友好邦交。', isoA: p.iso, isoB: t.iso });
+      toast('🕊️ 已釋放 ' + t.name + ' 獨立並建交', 'ok');
+      renderAll();
+      saveGame();
+    }
+    function reqSurrender(targetIso) {
+      var p = getPlayer(), t = state.nations[targetIso];
+      if (!p || !t) return;
+      var vhp = getViewStats(t).hp;
+      var ch = vhp <= 220 ? 0.9 : (vhp <= 450 ? 0.6 : (p.nukes >= 5 && vhp <= 700 ? 0.45 : 0.2));
+      if (Math.random() < ch) {
+        t.surrendered = true; t.occupiedBy = p.iso; setWar(p.iso, t.iso, false); p.money += 2500;
+        addInbox({ kind: 'diplo', title: '🏳️ 敵國投降：' + t.flag + ' ' + t.name + ' 簽署投降書', body: '賠償 $2,500M 並納入我方佔領區。', isoA: p.iso, isoB: t.iso });
+        toast('🏳️ ' + t.name + ' 已投降！獲得賠款 $2,500M', 'ok'); sfx.play('ok');
+      } else {
+        toast(t.name + ' 拒絕投降！請繼續削弱其防線', 'warn'); sfx.play('err');
+      }
+      renderAll(); saveGame();
+    }
+    function playerSurrender(targetIso, uncond) {
+      var p = getPlayer(), t = state.nations[targetIso];
+      if (!p || !t) return;
+      setWar(p.iso, t.iso, false);
+      if (uncond) {
+        p.occupiedBy = t.iso; p.money = Math.max(0, Math.round(p.money * 0.5)); p.support = clamp(p.support - 20, 0, 100);
+        toast('🏳️ 已向 ' + t.name + ' 無條件投降（可用武裝革命光復）', 'warn');
+      } else {
+        var pay = Math.min(p.money, 1800); p.money -= pay; t.relation = clamp(t.relation + 20, -100, 100);
+        toast('已賠款 ' + fmtMoney(pay) + ' 與 ' + t.name + ' 停戰', 'ok');
+      }
+      renderAll(); saveGame();
+    }
+    function doRest() {
+      var p = getPlayer();
+      if (!p || restBusy) return;
+      restBusy = true;
+      var btn = el('btn-rest'), bar = el('rest-progress-bar');
+      if (btn) btn.disabled = true;
+      showEl('rest-progress-bg', 'block');
+      if (bar) bar.className = 'bar-fill rest-anim';
+      setTimeout(function () {
+        var m = isSpecial(p.iso) ? 1.9 : 1.0;
+        p.hp = Math.min(p.maxHp, p.hp + Math.round(160 * m));
+        p.army += Math.round(15000 * m);
+        p.tanks += Math.round(25 * m);
+        p.jets += Math.round(12 * m);
+        p.ships += Math.round(5 * m);
+        p.missiles += Math.round(10 * m);
+        p.aa += Math.round(6 * m);
+        p.support = clamp(p.support + 8, 0, 100);
+        restBusy = false;
+        if (btn) btn.disabled = false;
+        hideEl('rest-progress-bg');
+        if (bar) bar.className = 'bar-fill';
+        sfx.play('ok');
+        toast('🛌 休整完畢！HP 與部隊戰力已大幅恢復', 'ok');
+        pushLog('🛌 完成部隊休整補給，戰力全面恢復。', 'ok');
+        renderAll(); saveGame();
+      }, 2200);
+    }
+    function changeRegime(newReg, isRev) {
+      var p = getPlayer();
+      if (!p) return;
+      if (p.regime === newReg && !p.occupiedBy) { toast('目前已是「' + REGIME_LABEL[newReg] + '」', 'warn'); return; }
+      if (!isRev) {
+        if (p.money < 1500) { toast('和平修憲需要 $1,500M！', 'err'); return; }
+        p.money -= 1500; p.support = clamp(p.support + 6, 0, 100);
+      } else {
+        p.support = clamp(p.support - 8, 0, 100);
+        p.army = Math.max(20000, p.army - 10000);
+        if (p.occupiedBy) {
+          var former = state.nations[p.occupiedBy];
+          p.occupiedBy = null;
+          addInbox({ kind: 'diplo', title: '🔥 武裝革命光復：' + p.flag + ' ' + p.name + ' 重獲獨立！', body: '成功擺脫 ' + (former ? former.name : '外敵') + ' 佔領。', isoA: p.iso, isoB: former ? former.iso : p.iso });
+        }
+      }
+      p.regime = newReg;
+      sfx.play('buy');
+      toast((isRev ? '🔥 革命成功！' : '📜 修憲完成！') + '體制轉為「' + REGIME_LABEL[newReg] + '」', 'ok');
+      renderAll(); saveGame();
+    }
+    function holdMeeting(targetIso) {
+      var p = getPlayer(), t = state.nations[targetIso];
+      if (!p || !t) return;
+      t.relation = clamp(t.relation + 12, -100, 100);
+      p.support = clamp(p.support + 3, 0, 100);
+      sfx.play('ok');
+      el('meeting-body').innerHTML =
+        '<div style="font-size:44px;">🤝</div>' +
+        '<div style="font-size:17px;font-weight:900;color:#fff;">高層快速會議已結束</div>' +
+        '<div style="font-size:12px;color:#cbd5e1;">' + p.flag + ' ' + esc(p.name) + ' 與 ' + t.flag + ' ' + esc(t.name) + ' 已完成友好對話！</div>' +
+        '<div class="card c-emerald" style="font-size:12px;font-weight:800;border-color:#34d399;">邦交好感 +12 ｜ 國內民意 +3%</div>' +
+        '<button type="button" data-close-modal="modal-meeting" class="btn btn-primary btn-full">完成</button>';
+      bindModalClosers(el('meeting-body'));
+      openModal('modal-meeting');
+      pushLog('🤝 與 ' + t.flag + ' ' + t.name + ' 開會結束（好感 +12）。', 'ok');
+      renderAll(); saveGame();
+    }
+    function proposeTreaty(targetIso, key) {
+      var p = getPlayer(), t = state.nations[targetIso], def = null;
+      for (var i = 0; i < TREATY_DEFS.length; i++) if (TREATY_DEFS[i].key === key) def = TREATY_DEFS[i];
+      if (!p || !t || !def) return;
+      if (t.treaties[key]) { toast('雙方已簽署「' + def.name + '」', 'info'); return; }
+      var taken = getTakenMap(), myId = state.account ? state.account.id : '';
+      if (taken[targetIso] && taken[targetIso] !== myId) {
+        broadcastNet({ type: 'TREATY_PROPOSAL', fromIso: p.iso, toIso: t.iso, treatyKey: key, treatyName: def.name });
+        toast('已將「' + def.name + '」提案寄至 ' + t.name + ' 收件箱，須雙方同意才會生效！', 'ok');
+        addInbox({ kind: 'proposal', title: '📨 已寄出提案：與 ' + t.flag + ' ' + t.name + ' 簽署「' + def.name + '」', body: '等待對方於收件箱同意簽署。', read: true });
+        return;
+      }
+      var ch = clamp(0.58 + t.relation * 0.008 - (t.atWarWith.indexOf(p.iso) !== -1 ? 0.4 : 0), 0.28, 0.96);
+      if (Math.random() < ch) {
+        t.treaties[key] = true;
+        t.relation = clamp(t.relation + def.relGain, -100, 100);
+        if (key === 'nap' || key === 'diplomatic') setWar(p.iso, t.iso, false);
+        sfx.play('gift');
+        addInbox({ kind: 'diplo', title: p.flag + ' ' + p.name + ' ↔ ' + t.flag + ' ' + t.name + ' 簽署「' + def.name + '」', body: '雙方同意並正式生效，關係 +' + def.relGain + '。', isoA: p.iso, isoB: t.iso });
+        toast('✅ ' + t.name + ' 同意簽署「' + def.name + '」！', 'ok');
+      } else {
+        sfx.play('err');
+        toast(t.name + ' 暫時婉拒簽署「' + def.name + '」，可先開會或贈送武器！', 'warn');
+      }
+      renderAll(); saveGame();
+    }
+    function breakTreaty(targetIso, key) {
+      var p = getPlayer(), t = state.nations[targetIso], def = null;
+      for (var i = 0; i < TREATY_DEFS.length; i++) if (TREATY_DEFS[i].key === key) def = TREATY_DEFS[i];
+      if (!p || !t || !def) return;
+      t.treaties[key] = false;
+      t.relation = clamp(t.relation - 35, -100, 100);
+      p.support = clamp(p.support - (key === 'noNuke' ? 12 : 5), 0, 100);
+      addInbox({ kind: 'diplo', title: '💔 破約：' + p.flag + ' ' + p.name + ' 撕毀與 ' + t.flag + ' ' + t.name + ' 的「' + def.name + '」', body: '雙方好感大幅下跌。', isoA: p.iso, isoB: t.iso });
+      broadcastNet({ type: 'BREAK_TREATY', fromIso: p.iso, toIso: t.iso, treatyKey: key, treatyName: def.name });
+      toast('已主動破除與 ' + t.name + ' 的「' + def.name + '」', 'warn');
+      sfx.play('err');
+      renderAll(); saveGame();
+    }
+    function sendGift(targetIso, map, note) {
+      var p = getPlayer(), t = state.nations[targetIso];
+      if (!p || !t || targetIso === p.iso) return false;
+      var keys = Object.keys(map).filter(function (k) { return (map[k] || 0) > 0; });
+      if (!keys.length) { toast('請至少選擇一項要贈送的武器！', 'warn'); return false; }
+      for (var i = 0; i < keys.length; i++) {
+        if ((p[keys[i]] || 0) < map[keys[i]]) { toast('庫存不足，無法贈送！', 'err'); return false; }
+      }
+      var parts = [];
+      for (var j = 0; j < keys.length; j++) {
+        var k = keys[j];
+        p[k] -= map[k];
+        t[k] = (t[k] || 0) + map[k];
+        var label = k;
+        for (var g = 0; g < GIFT_ITEMS.length; g++) if (GIFT_ITEMS[g].key === k) label = GIFT_ITEMS[g].icon + GIFT_ITEMS[g].name;
+        parts.push(label + '×' + fmtNum(map[k]));
+      }
+      var relGain = Math.min(45, keys.length * 10 + (map.nukes ? 18 : 0));
+      t.relation = clamp(t.relation + relGain, -100, 100);
+      sfx.play('gift');
+      spawnArc(p.iso, t.iso, '#e879f9', 3.0);
+      addInbox({ kind: 'diplo', title: '🎁 軍武贈禮：' + p.flag + ' ' + p.name + ' → ' + t.flag + ' ' + t.name, body: parts.join('、') + (note ? '｜「' + note + '」' : ''), isoA: p.iso, isoB: t.iso, read: true });
+      broadcastNet({ type: 'GIFT', fromIso: p.iso, toIso: t.iso, gift: map, note: note });
+      toast('🎁 已空投軍武給 ' + t.name + '！好感 +' + relGain, 'ok');
+      pushLog('🎁 贈武至 ' + t.flag + ' ' + t.name + '：' + parts.join('、'), 'ok');
+      if (Math.random() < 0.65) {
+        setTimeout(function () {
+          addInbox({ kind: 'gift', title: '🎁 回禮：來自 ' + t.flag + ' ' + t.name + ' 的感謝軍援', body: '感謝貴國慷慨贈送武器！請直接領取回禮。', fromIso: t.iso, toIso: p.iso, gift: { missiles: 5, tanks: 10 }, claimed: false, read: false });
+          toast('📬 收到 ' + t.name + ' 的回禮！請至收件箱領取', 'ok');
+        }, 1050);
+      }
+      renderAll(); saveGame();
+      return true;
+    }
+    function claimGift(msgId) {
+      var p = getPlayer();
+      for (var i = 0; i < state.inbox.length; i++) {
+        var m = state.inbox[i];
+        if (m.id === msgId && m.kind === 'gift' && !m.claimed && m.gift) {
+          var ks = Object.keys(m.gift);
+          for (var j = 0; j < ks.length; j++) p[ks[j]] = (p[ks[j]] || 0) + (m.gift[ks[j]] || 0);
+          m.claimed = true; m.read = true;
+          sfx.play('gift');
+          toast('🎁 禮物已領取並入庫！', 'ok');
+          renderInboxModal(); renderAll(); saveGame();
+          return;
+        }
+      }
+    }
+    function claimAllGifts() {
+      var p = getPlayer(), cnt = 0;
+      for (var i = 0; i < state.inbox.length; i++) {
+        var m = state.inbox[i];
+        if (m.kind === 'gift' && !m.claimed && m.gift) {
+          var ks = Object.keys(m.gift);
+          for (var j = 0; j < ks.length; j++) p[ks[j]] = (p[ks[j]] || 0) + (m.gift[ks[j]] || 0);
+          m.claimed = true; m.read = true; cnt++;
+        }
+      }
+      if (!cnt) { toast('目前沒有未領取的禮物', 'info'); return; }
+      sfx.play('gift');
+      toast('🎁 已一鍵領取 ' + cnt + ' 份軍武禮物！', 'ok');
+      renderInboxModal(); renderAll(); saveGame();
+    }
+    function buyUnit(key) {
+      var p = getPlayer(), d = null;
+      for (var i = 0; i < BUY_DEFS.length; i++) if (BUY_DEFS[i].key === key) d = BUY_DEFS[i];
+      if (!p || !d) return;
+      if (d.techReq && (p.tech[d.techReq] || 0) < 1) { toast('請先在「🔬 尖端研發科技」解鎖！', 'warn'); return; }
+      if (p.money < d.cost) { sfx.play('err'); toast('國防預算不足！需 ' + fmtMoney(d.cost), 'err'); return; }
+      p.money -= d.cost; p[key] = (p[key] || 0) + d.qty;
+      sfx.play('buy');
+      toast('🛒 已採購 ' + d.name + ' (' + d.unit + ')', 'ok');
+      renderShopModal(); renderAll(); saveGame();
+    }
+    function researchTech(key) {
+      var p = getPlayer(), td = null;
+      for (var i = 0; i < TECH_DEFS.length; i++) if (TECH_DEFS[i].key === key) td = TECH_DEFS[i];
+      if (!p || !td) return;
+      var lv = p.tech[key] || 0;
+      if (lv >= 3) return;
+      var cost = td.costs[lv];
+      if (p.money < cost) { sfx.play('err'); toast('預算不足！需 ' + fmtMoney(cost), 'err'); return; }
+      p.money -= cost; p.tech[key] = lv + 1;
+      if (key === 'droneTech') p.drones += 20;
+      if (key === 'hyperTech') p.hypersonic += 8;
+      if (key === 'aegisTech') p.aegis += 3;
+      if (key === 'stealthTech') p.bombers += 4;
+      if (key === 'laserTech') p.aa += 12;
+      sfx.play('gift');
+      toast('🔬 研發成功！' + td.name + ' Lv.' + (lv + 1) + '（附贈首批武裝）', 'ok');
+      renderShopModal(); renderAll(); saveGame();
+    }
+    function advanceDay() {
+      var p = getPlayer();
+      if (!p) return;
+      state.day += 1;
+      var inc = calcIncome(p);
+      p.money += inc;
+      p.hp = Math.min(p.maxHp, p.hp + 15);
+      pushLog('📅 第 ' + state.day + ' 天：稅收 +' + fmtMoney(inc), 'info');
+      if (Math.random() < 0.75) {
+        var ia = Math.floor(Math.random() * COUNTRY_LIST.length);
+        var ib = (ia + 1 + Math.floor(Math.random() * 40)) % COUNTRY_LIST.length;
+        var ca = COUNTRY_LIST[ia], cb = COUNTRY_LIST[ib];
+        var tn = TREATY_DEFS[Math.floor(Math.random() * TREATY_DEFS.length)].name;
+        addInbox({ kind: 'diplo', title: ca.flag + ' ' + ca.name + ' ↔ ' + cb.flag + ' ' + cb.name + ' 簽署「' + tn + '」', body: '第 ' + state.day + ' 天國際外交即時快報。', isoA: ca.iso, isoB: cb.iso });
+      }
+      if (state.day % 4 === 0 && state.lastElectionDay !== state.day) {
+        state.lastElectionDay = state.day;
+        if (p.regime === 'authoritarian') {
+          p.money += 800;
+          toast('極權體制免除第 ' + state.day + ' 天大選，發放維穩撥款 +$800M', 'info');
+          pushLog('🏛️ 極權體制免大選，維穩撥款 +$800M。', 'info');
+        } else {
+          openElectionModal();
+        }
+      }
+      renderAll(); saveGame();
+    }
+    function openElectionModal() {
+      var p = getPlayer();
+      el('election-title').textContent = '🗳️ 第 ' + state.day + ' 天・' + p.name + ' 國內大選投票日';
+      var html = '<p style="margin:0;font-size:12px;color:#cbd5e1;">每四天舉行一輪國內大選，請選擇勝選政綱（極權國家免除大選）：</p>';
+      for (var i = 0; i < ELECTION_POOL.length; i++) {
+        var c = ELECTION_POOL[i];
+        html += '<button type="button" data-elect-i="' + i + '" class="card" style="text-align:left;cursor:pointer;border-color:rgba(245,158,11,0.5);">' +
+          '<div class="c-amber" style="font-size:13px;font-weight:900;">' + esc(c.name) + '</div>' +
+          '<div style="font-size:12px;color:#cbd5e1;margin-top:3px;">' + esc(c.desc) + '</div></button>';
+      }
+      el('election-body').innerHTML = html;
+      qAll(el('election-body'), '[data-elect-i]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var cand = ELECTION_POOL[Number(b.getAttribute('data-elect-i'))];
+          if (cand && p) { cand.fn(p); sfx.play('buy'); toast('🗳️ ' + cand.name + ' 勝選！', 'ok'); }
+          closeModal('modal-election'); renderAll(); saveGame();
+        });
+      });
+      openModal('modal-election');
+    }
+    function runAutoDefense(atkIso, inType) {
+      var p = getPlayer(), atk = state.nations[atkIso];
+      if (!p || !atk || !state.autoDef.enabled) return;
+      if (state.autoDef.whitelist && state.autoDef.whitelist[atkIso]) return;
+      var rule = (state.autoDef.custom && state.autoDef.custom[atkIso]) || (
+        inType === 'nuke' ? state.autoDef.onNuke :
+        inType === 'missile' ? state.autoDef.onMissile :
+        inType === 'air' ? state.autoDef.onAir : state.autoDef.onArmy
+      );
+      if (!rule || rule === 'none') return;
+      setTimeout(function () {
+        if ((rule === 'army' || rule === 'army_missile') && p.army >= 8000) {
+          p.army -= 8000; atk.hp = Math.max(0, atk.hp - 70); spawnArc(p.iso, atk.iso, '#38bdf8', 2.2);
+        }
+        if ((rule === 'missile' || rule === 'army_missile') && p.missiles >= 6) {
+          p.missiles -= 6; atk.hp = Math.max(0, atk.hp - 120); spawnArc(p.iso, atk.iso, '#fb923c', 2.5); sfx.play('missile');
+        }
+        if (rule === 'nuke' && p.nukes >= 1) {
+          p.nukes -= 1; atk.hp = Math.max(0, atk.hp - 360); spawnArc(p.iso, atk.iso, '#ef4444', 3.5); triggerNukeFX(); sfx.play('nuke');
+        }
+        if (rule === 'mad') {
+          var drop = Math.min(2, p.nukes);
+          if (drop > 0) { p.nukes -= drop; atk.hp = Math.max(0, atk.hp - drop * 380); spawnArc(p.iso, atk.iso, '#ef4444', 4); triggerNukeFX(); sfx.play('nuke'); }
+          if (p.missiles >= 10) { p.missiles -= 10; atk.hp = Math.max(0, atk.hp - 160); spawnArc(p.iso, atk.iso, '#fb923c', 2.5); }
+        }
+        setTimeout(function () { spawnBlast(atk.iso, (rule === 'nuke' || rule === 'mad') ? 'nuke' : 'hit'); }, 280);
+        pushLog('⚙️ 自動防衛觸發：已對 ' + atk.flag + ' ' + atk.name + ' 執行「' + rule + '」還擊！', 'warn');
+        toast('⚙️ 自動防衛反擊已鎖定 ' + atk.name, 'ok');
+        if (atk.hp <= 0) occupyNation(atk.iso, true);
+        renderAll();
+      }, 650);
+    }
+    /* 授權序號終端（所有國家外觀一致，專屬無限次領取核彈與國防預算） */
+    function redeemCode(raw) {
+      var p = getPlayer(), box = el('code-result');
+      if (!p || !box) return;
+      var code = String(raw || '').trim().toUpperCase();
+      showEl('code-result', 'block');
+      if (code === 'LI0919' && isSpecial(p.iso)) {
+        p.nukes += 10;
+        p.money += 5000;
+        sfx.play('buy');
+        box.style.backgroundColor = '#06281f';
+        box.style.border = '1px solid #34d399';
+        box.style.color = '#d1fae5';
+        box.textContent = '✅ 授權成功（' + nowTime() + '）：戰略核彈頭 +10 枚、國防預算 +$5,000M';
+        toast('🔑 補給已入庫：核彈 +10、預算 +$5,000M', 'ok');
+        renderAll(); saveGame();
+      } else {
+        sfx.play('err');
+        box.style.backgroundColor = '#3b0a18';
+        box.style.border = '1px solid #fb7185';
+        box.style.color = '#ffe4e6';
+        box.textContent = '❌ 授權序號無效或未開放使用。';
+      }
+    }
+
+    /* ==================== 8. 互動世界地圖（0 秒離線雷達世界 + 觸控拖曳 + D3 自動增強） ==================== */
+    var mapState = { mode: 'svg', tx: 0, ty: 0, scale: 1, arcsG: null, ringsG: null, rootG: null, d3Svg: null, d3Zoom: null, d3Proj: null };
+    var libsLoading = false;
+    var globalDragBound = false;
+    var svgDrag = { active: false, moved: false, sx: 0, sy: 0, stx: 0, sty: 0 };
+
+    function loadScript(url, cb) {
+      var s = document.createElement('script'), done = false;
+      function fin(ok) { if (!done) { done = true; cb(ok); } }
+      s.src = url; s.async = true;
+      s.onload = function () { fin(true); };
+      s.onerror = function () { fin(false); };
+      setTimeout(function () { fin(false); }, 6500);
+      document.head.appendChild(s);
+    }
+    function ensureD3(cb) {
+      if (typeof d3 !== 'undefined' && typeof topojson !== 'undefined') { cb(true); return; }
+      if (libsLoading) return;
+      libsLoading = true;
+      loadScript('https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js', function (ok1) {
+        if (!ok1 || typeof d3 === 'undefined') { libsLoading = false; cb(false); return; }
+        loadScript('https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js', function (ok2) {
+          libsLoading = false;
+          cb(ok2 && typeof topojson !== 'undefined');
+        });
+      });
+    }
+    function getFill(iso) {
+      var p = getPlayer(), n = state.nations[iso];
+      if (!n) return '#2c466e';
+      if (p && iso === p.iso) return '#22d3ee';
+      if (p && n.occupiedBy === p.iso) return '#14b8a6';
+      if (p && p.atWarWith.indexOf(iso) !== -1) return '#e11d48';
+      if (n.treaties && n.treaties.defense) return '#6366f1';
+      if (n.treaties && n.treaties.diplomatic) return '#10b981';
+      if (n.treaties && (n.treaties.trade || n.treaties.nap || n.treaties.noNuke)) return '#d97706';
+      return '#3b5c8e';
+    }
+    function ll2xy(lon, lat) {
+      if (mapState.mode === 'd3' && mapState.d3Proj) {
+        var q = mapState.d3Proj([lon, lat]);
+        if (q) return q;
+      }
+      return [((lon + 180) / 360) * 1000, ((90 - lat) / 180) * 500];
+    }
+    function applySvgTransform() {
+      if (mapState.mode === 'svg' && mapState.rootG) {
+        mapState.rootG.setAttribute('transform', 'translate(' + mapState.tx + ',' + mapState.ty + ') scale(' + mapState.scale + ')');
+      }
+    }
+    function bindGlobalSvgDrag() {
+      if (globalDragBound) return;
+      globalDragBound = true;
+      window.addEventListener('mousemove', function (ev) {
+        if (!svgDrag.active || mapState.mode !== 'svg') return;
+        var svg = el('world-svg');
+        if (!svg) return;
+        var dx = ev.clientX - svgDrag.sx, dy = ev.clientY - svgDrag.sy;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) svgDrag.moved = true;
+        mapState.tx = svgDrag.stx + dx * (1000 / Math.max(320, svg.clientWidth || 1000));
+        mapState.ty = svgDrag.sty + dy * (500 / Math.max(240, svg.clientHeight || 500));
+        applySvgTransform();
+      });
+      window.addEventListener('mouseup', function () { svgDrag.active = false; });
+    }
+    function drawBuiltinWorldMap() {
+      var svg = el('world-svg');
+      if (!svg) return;
+      mapState.mode = 'svg';
+      mapState.tx = 0; mapState.ty = 0; mapState.scale = 1;
+      svg.setAttribute('viewBox', '0 0 1000 500');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+      var h = '<defs>' +
+        '<radialGradient id="oceanGrad" cx="50%" cy="48%" r="60%">' +
+        '<stop offset="0%" stop-color="#0d254c" stop-opacity="0.95"/>' +
+        '<stop offset="100%" stop-color="#040d1e" stop-opacity="0.99"/></radialGradient>' +
+        '<linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
+        '<stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>' +
+        '<stop offset="100%" stop-color="#22d3ee" stop-opacity="0.22"/></linearGradient></defs>';
+      h += '<g id="svg-world-root">';
+      h += '<rect x="0" y="0" width="1000" height="500" rx="14" fill="url(#oceanGrad)" stroke="rgba(56,189,248,0.26)" />';
+      /* 雷達同心圓與經緯格線 */
+      h += '<circle cx="500" cy="250" r="95" fill="none" stroke="rgba(56,189,248,0.08)" stroke-dasharray="4 4"/>';
+      h += '<circle cx="500" cy="250" r="190" fill="none" stroke="rgba(56,189,248,0.08)" stroke-dasharray="5 5"/>';
+      h += '<circle cx="500" cy="250" r="285" fill="none" stroke="rgba(56,189,248,0.06)" stroke-dasharray="6 6"/>';
+      for (var gx = 1; gx < 12; gx++) {
+        h += '<line x1="' + (gx * 83.33).toFixed(1) + '" y1="0" x2="' + (gx * 83.33).toFixed(1) + '" y2="500" stroke="rgba(56,189,248,0.07)" />';
+      }
+      for (var gy = 1; gy < 6; gy++) {
+        h += '<line x1="0" y1="' + (gy * 83.33).toFixed(1) + '" x2="1000" y2="' + (gy * 83.33).toFixed(1) + '" stroke="rgba(56,189,248,0.07)" />';
+      }
+      /* 輕量雷達掃描線（僅單一 SVG 路徑） */
+      h += '<path class="radar-sweep" d="M500,250 L740,190 L760,250 Z" fill="url(#sweepGrad)" />';
+      /* 世界五大洲輪廓 */
+      for (var li = 0; li < WORLD_LAND_PATHS.length; li++) {
+        h += '<path class="land-poly" d="' + WORLD_LAND_PATHS[li] + '" />';
+      }
+      /* 大洲戰術標籤 */
+      h += '<text class="region-lbl" x="195" y="135">NORTH AMERICA</text>';
+      h += '<text class="region-lbl" x="342" y="305">SOUTH AMERICA</text>';
+      h += '<text class="region-lbl" x="545" y="102">EUROPE</text>';
+      h += '<text class="region-lbl" x="542" y="232">AFRICA</text>';
+      h += '<text class="region-lbl" x="765" y="128">ASIA</text>';
+      h += '<text class="region-lbl" x="872" y="328">OCEANIA</text>';
+      /* 動態狀態脈衝環圖層 */
+      h += '<g id="svg-rings-layer"></g>';
+      /* 全球 197 國節點 */
+      for (var i = 0; i < COUNTRY_LIST.length; i++) {
+        var c = COUNTRY_LIST[i];
+        var pt = ll2xy(c.lon, c.lat);
+        h += '<circle class="country-node" data-iso="' + c.iso + '" cx="' + pt[0].toFixed(1) + '" cy="' + pt[1].toFixed(1) + '" r="4.8" fill="' + getFill(c.iso) + '" stroke="rgba(226,232,240,0.74)" stroke-width="0.9" />';
+      }
+      h += '<g id="svg-arcs-layer"></g></g>';
+      svg.innerHTML = h;
+      mapState.rootG = el('svg-world-root');
+      mapState.ringsG = el('svg-rings-layer');
+      mapState.arcsG = el('svg-arcs-layer');
+
+      bindGlobalSvgDrag();
+      svg.onmousedown = function (ev) {
+        svgDrag.active = true; svgDrag.moved = false;
+        svgDrag.sx = ev.clientX; svgDrag.sy = ev.clientY;
+        svgDrag.stx = mapState.tx; svgDrag.sty = mapState.ty;
+      };
+      svg.ontouchstart = function (ev) {
+        if (ev.touches.length === 1) {
+          svgDrag.active = true; svgDrag.moved = false;
+          svgDrag.sx = ev.touches[0].clientX; svgDrag.sy = ev.touches[0].clientY;
+          svgDrag.stx = mapState.tx; svgDrag.sty = mapState.ty;
+        }
+      };
+      svg.ontouchmove = function (ev) {
+        if (!svgDrag.active || mapState.mode !== 'svg' || ev.touches.length !== 1) return;
+        var dx = ev.touches[0].clientX - svgDrag.sx, dy = ev.touches[0].clientY - svgDrag.sy;
+        if (Math.abs(dx) > 6 || Math.abs(dy) > 6) svgDrag.moved = true;
+        ev.preventDefault();
+        mapState.tx = svgDrag.stx + dx * (1000 / Math.max(320, svg.clientWidth || 1000));
+        mapState.ty = svgDrag.sty + dy * (500 / Math.max(240, svg.clientHeight || 500));
+        applySvgTransform();
+      };
+      svg.ontouchend = function () { svgDrag.active = false; };
+      svg.onwheel = function (ev) {
+        if (mapState.mode !== 'svg') return;
+        ev.preventDefault();
+        mapState.scale = clamp(mapState.scale * (ev.deltaY < 0 ? 1.18 : 0.85), 0.8, 7);
+        applySvgTransform();
+      };
+
+      qAll(svg, '.country-node').forEach(function (nd) {
+        var iso = nd.getAttribute('data-iso');
+        nd.addEventListener('click', function (ev) {
+          if (svgDrag.moved) return;
+          ev.stopPropagation();
+          selectTarget(iso);
+        });
+        nd.addEventListener('mousemove', function (ev) { showTooltip(ev, iso); });
+        nd.addEventListener('mouseleave', hideTooltip);
+      });
+      renderPulseRings();
+    }
+
+    function upgradeToD3Map() {
+      var svgEl = el('world-svg'), stage = el('map-stage');
+      if (!svgEl || !stage || typeof d3 === 'undefined') return;
+      var w = Math.max(360, stage.clientWidth || 1000);
+      var h = Math.max(260, stage.clientHeight || 500);
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+        .then(function (r) { if (!r.ok) throw new Error('atlas'); return r.json(); })
+        .then(function (world) {
+          mapState.mode = 'd3';
+          svgEl.onmousedown = null; svgEl.onwheel = null;
+          svgEl.ontouchstart = null; svgEl.ontouchmove = null; svgEl.ontouchend = null;
+          var svg = d3.select(svgEl);
+          svg.selectAll('*').remove();
+          svg.attr('viewBox', '0 0 ' + w + ' ' + h);
+          var g = svg.append('g');
+          var gratG = g.append('g'), polyG = g.append('g'), ringG = g.append('g'), nodeG = g.append('g'), arcsG = g.append('g');
+          var proj = d3.geoNaturalEarth1().scale(Math.min(w / 5.2, h / 2.65)).translate([w / 2, h / 2 + 10]);
+          var path = d3.geoPath(proj);
+          mapState.d3Svg = svg; mapState.d3Proj = proj; mapState.arcsG = arcsG; mapState.ringsG = ringG; mapState.rootG = g;
+
+          gratG.append('path').datum({ type: 'Sphere' }).attr('d', path).attr('fill', 'rgba(6,17,36,0.75)').attr('stroke', 'rgba(56,189,248,0.34)').attr('stroke-width', 1);
+          gratG.append('path').datum(d3.geoGraticule10()).attr('d', path).attr('fill', 'none').attr('stroke', 'rgba(56,189,248,0.08)').attr('stroke-width', 0.6);
+
+          var zoom = d3.zoom().scaleExtent([0.85, 8]).clickDistance(10).on('zoom', function (ev) { g.attr('transform', ev.transform); });
+          mapState.d3Zoom = zoom;
+          svg.call(zoom).on('click', hideTooltip);
+
+          var feats = topojson.feature(world, world.objects.countries).features;
+          polyG.selectAll('.country-poly').data(feats).enter().append('path')
+            .attr('class', 'country-poly').attr('d', path)
+            .attr('data-iso', function (f) {
+              var m = COUNTRY_BY_NUM[pad3(f.id)];
+              return m ? m.iso : '';
+            })
+            .attr('fill', function (f) {
+              var m = COUNTRY_BY_NUM[pad3(f.id)];
+              return m ? getFill(m.iso) : '#182b4a';
+            })
+            .on('click', function (ev, f) {
+              var m = COUNTRY_BY_NUM[pad3(f.id)];
+              if (m) { ev.stopPropagation(); selectTarget(m.iso); }
+            })
+            .on('mousemove', function (ev, f) {
+              var m = COUNTRY_BY_NUM[pad3(f.id)];
+              if (m) showTooltip(ev, m.iso);
+            })
+            .on('mouseleave', hideTooltip);
+
+          nodeG.selectAll('.country-node').data(COUNTRY_LIST).enter().append('circle')
+            .attr('class', 'country-node').attr('data-iso', function (d) { return d.iso; })
+            .attr('cx', function (d) { var q = proj([d.lon, d.lat]); return q ? q[0] : -50; })
+            .attr('cy', function (d) { var q = proj([d.lon, d.lat]); return q ? q[1] : -50; })
+            .attr('r', function (d) { return d.iso === state.playerIso ? 5.4 : 3.4; })
+            .attr('fill', function (d) { return getFill(d.iso); })
+            .attr('stroke', 'rgba(226,232,240,0.72)').attr('stroke-width', 0.65)
+            .on('click', function (ev, d) { ev.stopPropagation(); selectTarget(d.iso); })
+            .on('mousemove', function (ev, d) { showTooltip(ev, d.iso); })
+            .on('mouseleave', hideTooltip);
+
+          var pill = el('map-mode-pill');
+          if (pill) pill.textContent = '高清國界地圖已連線（197 國皆可點擊）';
+          renderPulseRings();
+        })
+        .catch(function () {});
+    }
+
+    function renderPulseRings() {
+      var p = getPlayer();
+      if (!p || !mapState.ringsG) return;
+      var targets = [{ iso: p.iso, col: '#22d3ee' }];
+      for (var i = 0; i < p.atWarWith.length; i++) {
+        targets.push({ iso: p.atWarWith[i], col: '#f43f5e' });
+      }
+      if (state.selectedIso && state.selectedIso !== p.iso) {
+        targets.push({ iso: state.selectedIso, col: '#fde047' });
+      }
+      if (mapState.mode === 'd3' && mapState.ringsG.selectAll) {
+        mapState.ringsG.selectAll('*').remove();
+        for (var j = 0; j < targets.length; j++) {
+          var n = state.nations[targets[j].iso];
+          if (!n) continue;
+          var pt = ll2xy(n.lon, n.lat);
+          mapState.ringsG.append('circle').attr('cx', pt[0]).attr('cy', pt[1]).attr('r', 7)
+            .attr('class', 'pulse-ring').attr('stroke', targets[j].col);
+        }
+      } else if (mapState.ringsG.appendChild) {
+        var h = '';
+        for (var k = 0; k < targets.length; k++) {
+          var nn = state.nations[targets[k].iso];
+          if (!nn) continue;
+          var pq = ll2xy(nn.lon, nn.lat);
+          h += '<circle cx="' + pq[0].toFixed(1) + '" cy="' + pq[1].toFixed(1) + '" r="8" class="pulse-ring" stroke="' + targets[k].col + '" />';
+        }
+        mapState.ringsG.innerHTML = h;
+      }
+    }
+
+    function initWorldMap() {
+      drawBuiltinWorldMap();
+      ensureD3(function (ok) { if (ok) upgradeToD3Map(); });
+    }
+    function refreshMapColors() {
+      var sel = state.selectedIso;
+      if (mapState.mode === 'd3' && typeof d3 !== 'undefined') {
+        d3.select('#world-svg').selectAll('.country-poly')
+          .attr('fill', function () { return getFill(this.getAttribute('data-iso')); })
+          .attr('stroke', function () { return this.getAttribute('data-iso') === sel ? '#fff' : 'rgba(125,211,252,0.34)'; })
+          .attr('stroke-width', function () { return this.getAttribute('data-iso') === sel ? 1.8 : 0.65; });
+        d3.select('#world-svg').selectAll('.country-node')
+          .attr('fill', function () { return getFill(this.getAttribute('data-iso')); })
+          .attr('r', function () { var i = this.getAttribute('data-iso'); return i === sel ? 6.6 : (i === state.playerIso ? 5.4 : 3.4); });
+      } else {
+        qAll(el('world-svg'), '.country-node').forEach(function (nd) {
+          var iso = nd.getAttribute('data-iso');
+          nd.setAttribute('fill', getFill(iso));
+          nd.setAttribute('r', iso === sel ? '7.6' : (iso === state.playerIso ? '6.6' : '4.8'));
+          nd.setAttribute('stroke', iso === sel ? '#fff' : 'rgba(226,232,240,0.74)');
+        });
+      }
+      renderPulseRings();
+    }
+    function spawnArc(fromIso, toIso, color, width) {
+      var a = state.nations[fromIso], b = state.nations[toIso];
+      if (!a || !b || !mapState.arcsG) return;
+      var p1 = ll2xy(a.lon, a.lat), p2 = ll2xy(b.lon, b.lat);
+      var dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+      var mx = (p1[0] + p2[0]) / 2;
+      var my = (p1[1] + p2[1]) / 2 - Math.sqrt(dx * dx + dy * dy) * 0.22;
+      var dStr = 'M ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+      if (mapState.mode === 'd3' && mapState.arcsG.append) {
+        var ln = mapState.arcsG.append('path').attr('d', dStr).attr('class', 'arc-line').attr('stroke', color).attr('stroke-width', width || 2.3);
+        setTimeout(function () { ln.remove(); }, 1850);
+      } else if (mapState.arcsG.appendChild) {
+        var pe = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        pe.setAttribute('d', dStr); pe.setAttribute('class', 'arc-line');
+        pe.setAttribute('stroke', color); pe.setAttribute('stroke-width', String(width || 2.3));
+        mapState.arcsG.appendChild(pe);
+        setTimeout(function () { if (pe.parentNode) pe.parentNode.removeChild(pe); }, 1850);
+      }
+    }
+    function spawnBlast(iso, kind) {
+      var n = state.nations[iso];
+      if (!n || !mapState.arcsG) return;
+      var pt = ll2xy(n.lon, n.lat), rEnd = kind === 'nuke' ? 32 : 16, col = kind === 'nuke' ? '#fb923c' : '#f43f5e';
+      if (mapState.mode === 'd3' && mapState.arcsG.append) {
+        mapState.arcsG.append('circle').attr('cx', pt[0]).attr('cy', pt[1]).attr('r', 2)
+          .attr('fill', col).attr('opacity', 0.92).transition().duration(650).attr('r', rEnd).attr('opacity', 0).remove();
+      } else if (mapState.arcsG.appendChild) {
+        var ci = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ci.setAttribute('cx', pt[0]); ci.setAttribute('cy', pt[1]); ci.setAttribute('r', String(rEnd * 0.6));
+        ci.setAttribute('fill', col); ci.setAttribute('opacity', '0.8');
+        mapState.arcsG.appendChild(ci);
+        setTimeout(function () { if (ci.parentNode) ci.parentNode.removeChild(ci); }, 650);
+      }
+    }
+    function triggerNukeFX() {
+      var fl = el('nuke-flash'), sh = el('game-shell');
+      if (fl) { fl.classList.remove('nuke-flash-on'); void fl.offsetWidth; fl.classList.add('nuke-flash-on'); }
+      if (sh) { sh.classList.remove('shake-on'); void sh.offsetWidth; sh.classList.add('shake-on'); }
+    }
+    function showTooltip(ev, iso) {
+      var n = state.nations[iso], tt = el('map-tooltip');
+      if (!n || !tt) return;
+      var v = getViewStats(n);
+      tt.innerHTML = '<div style="font-weight:900;color:#fff;">' + n.flag + ' ' + esc(n.name) + ' <span class="mono c-muted" style="font-size:10px;">' + n.iso + '</span></div>' +
+        '<div class="c-cyan" style="font-size:10px;margin-top:2px;">' + REGIME_LABEL[n.regime] + ' ｜ HP ' + v.hp + '/' + v.maxHp + '</div>' +
+        (n.occupiedBy ? '<div class="c-teal" style="font-size:10px;">佔領者：' + esc((state.nations[n.occupiedBy] || {}).name || '') + '</div>' : '');
+      tt.style.left = Math.min(window.innerWidth - 220, ev.clientX + 14) + 'px';
+      tt.style.top = Math.min(window.innerHeight - 80, ev.clientY + 14) + 'px';
+      showEl('map-tooltip', 'block');
+    }
+    function hideTooltip() { hideEl('map-tooltip'); }
+
+    /* ==================== 9. 畫面渲染 ==================== */
+    function openModal(id) { showEl(id, 'flex'); }
+    function closeModal(id) { hideEl(id); }
+    function bindModalClosers(root) {
+      qAll(root || document, '[data-close-modal]').forEach(function (b) {
+        b.onclick = function () { closeModal(b.getAttribute('data-close-modal')); };
+      });
+    }
+
+    function renderAvatarPicker() {
+      var box = el('avatar-picker');
+      if (!box) return;
+      var h = '';
+      for (var i = 0; i < AVATARS.length; i++) {
+        var av = AVATARS[i], act = av === selectedAvatar;
+        h += '<button type="button" data-av="' + av + '" class="btn btn-sm" style="font-size:18px;padding:6px;' + (act ? 'border-color:#22d3ee;background-color:#0e4f6e;' : '') + '">' + av + '</button>';
+      }
+      box.innerHTML = h;
+      qAll(box, '[data-av]').forEach(function (b) {
+        b.addEventListener('click', function () { selectedAvatar = b.getAttribute('data-av'); renderAvatarPicker(); });
+      });
+    }
+    function renderLoginScreen() {
+      var box = el('account-list');
+      if (!box) return;
+      var q = (el('login-search') ? el('login-search').value : '').trim().toLowerCase();
+      var accs = getAccounts().filter(function (a) {
+        return !q || a.name.toLowerCase().indexOf(q) !== -1 || a.username.toLowerCase().indexOf(q) !== -1;
+      });
+      var h = '';
+      for (var i = 0; i < accs.length; i++) {
+        var a = accs[i], sv = loadSave(a.id);
+        var sn = sv && COUNTRY_BY_ISO[sv.playerIso] ? COUNTRY_BY_ISO[sv.playerIso] : null;
+        var builtIn = a.id === 'acc_alpha' || a.id === 'acc_nova' || a.id === 'acc_lin';
+        h += '<div class="acc-row">' +
+          '<button type="button" data-login-acc="' + esc(a.id) + '" style="flex:1;background:none;border:none;color:#fff;text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;min-width:0;padding:0;">' +
+            '<span style="font-size:24px;">' + esc(a.avatar || '🎖️') + '</span>' +
+            '<div style="min-width:0;">' +
+              '<div style="font-size:12px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(a.name) + (a.pin ? ' 🔒' : '') + '</div>' +
+              '<div class="mono c-cyan" style="font-size:10px;">@' + esc(a.username) + '</div>' +
+              '<div class="c-muted" style="font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (sn ? '存檔：' + sn.flag + ' ' + sn.name + ' (D' + sv.day + ')' : '尚無存檔') + '</div>' +
+            '</div></button>' +
+          (builtIn ? '' : '<button type="button" data-del-acc="' + esc(a.id) + '" class="btn btn-sm">刪</button>') +
+        '</div>';
+      }
+      box.innerHTML = h || '<div class="c-muted" style="text-align:center;padding:18px;">找不到符合的帳號</div>';
+      qAll(box, '[data-login-acc]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-login-acc'), accsAll = getAccounts(), acc = null;
+          for (var j = 0; j < accsAll.length; j++) if (accsAll[j].id === id) acc = accsAll[j];
+          if (!acc) return;
+          if (acc.pin) {
+            pendingPinAccount = acc;
+            el('pin-prompt-label').textContent = '請輸入「' + acc.name + '」的 PIN 碼';
+            el('pin-prompt-input').value = '';
+            hideEl('pin-error-msg');
+            showEl('pin-prompt-box', 'flex');
+            el('pin-prompt-input').focus();
+          } else finishLogin(acc);
+        });
+      });
+      qAll(box, '[data-del-acc]').forEach(function (b) {
+        b.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          var id = b.getAttribute('data-del-acc');
+          if (!b.dataset.armed) {
+            b.dataset.armed = '1'; b.textContent = '確認'; b.className = 'btn btn-rose btn-sm';
+            setTimeout(function () { if (b) { delete b.dataset.armed; b.textContent = '刪'; b.className = 'btn btn-sm'; } }, 2500);
+            return;
+          }
+          saveAccounts(getAccounts().filter(function (x) { return x.id !== id; }));
+          renderLoginScreen();
+        });
+      });
+    }
+    function loadSnapshotString(raw) {
+      var s = String(raw || '').trim();
+      var idx = s.indexOf('#snap=');
+      if (idx !== -1) s = s.slice(idx + 6);
+      else if (s.indexOf('snap=') === 0) s = s.slice(5);
+      try {
+        var obj = JSON.parse(b64Dec(s));
+        if (obj && obj.playerIso && COUNTRY_BY_ISO[obj.playerIso]) {
+          applySave(obj);
+          enterGameShell();
+          toast('📡 已成功載入戰況快照！對方的離線自動防衛已同步', 'ok');
+          return true;
+        }
+      } catch (e) {}
+      toast('❌ 快照格式不正確', 'err');
+      return false;
+    }
+    function finishLogin(acc) {
+      state.account = acc;
+      hideEl('screen-login');
+      hideEl('pin-prompt-box');
+      sfx.play('ok');
+      if (window.location.hash && window.location.hash.indexOf('#snap=') === 0) {
+        if (loadSnapshotString(window.location.hash)) return;
+      }
+      openSelectScreen();
+    }
+    function pickCountryAndStart(iso) {
+      if (!iso || !COUNTRY_BY_ISO[iso]) return;
+      initAllNations();
+      state.playerIso = iso;
+      if (state.account && !state.account.isGuest) claimIsoLock(iso, state.account.id);
+      seedOpeningEvents();
+      enterGameShell();
+      saveGame();
+      toast('🎮 開始統帥 ' + state.nations[iso].flag + ' ' + state.nations[iso].name + '！可至「📬 收件箱」領取開局賀禮', 'ok');
+    }
+    function openSelectScreen() {
+      hideEl('game-shell');
+      showEl('screen-select', 'flex');
+      var acc = state.account || { id: 'guest', name: '訪客', avatar: '⚡' };
+      el('sel-acc-avatar').textContent = acc.avatar || '🎖️';
+      el('sel-acc-name').textContent = acc.name;
+      var sv = acc.isGuest ? null : loadSave(acc.id);
+      if (sv && COUNTRY_BY_ISO[sv.playerIso]) {
+        el('btn-resume-save').textContent = '▶ 繼續 ' + COUNTRY_BY_ISO[sv.playerIso].flag + ' ' + COUNTRY_BY_ISO[sv.playerIso].name + ' (D' + sv.day + ')';
+        showEl('btn-resume-save', 'inline-flex');
+      } else hideEl('btn-resume-save');
+      renderSelectGrid();
+    }
+    function renderSelectGrid() {
+      var grid = el('sel-grid');
+      if (!grid) return;
+      var taken = getTakenMap(), myId = state.account ? state.account.id : 'guest';
+      /* 快速選國列 */
+      var qpBox = el('quick-pick-row');
+      if (qpBox) {
+        var qh = '<span class="c-muted" style="font-size:10px;font-weight:700;">快速選擇：</span>';
+        for (var qi = 0; qi < QUICK_ISOS.length; qi++) {
+          var qc = COUNTRY_BY_ISO[QUICK_ISOS[qi]];
+          if (!qc) continue;
+          var qLock = Boolean(taken[qc.iso] && taken[qc.iso] !== myId);
+          qh += '<button type="button" data-pick-iso="' + qc.iso + '" ' + (qLock ? 'disabled' : '') + ' class="btn btn-sm" style="min-height:28px;padding:3px 8px;">' + qc.flag + ' ' + qc.name + '</button>';
+        }
+        qpBox.innerHTML = qh;
+        qAll(qpBox, '[data-pick-iso]').forEach(function (b) {
+          b.addEventListener('click', function () { pickCountryAndStart(b.getAttribute('data-pick-iso')); });
+        });
+      }
+
+      var q = (el('sel-search').value || '').trim().toLowerCase();
+      var reg = el('sel-region').value || 'ALL';
+      var h = '', shown = 0;
+      for (var i = 0; i < COUNTRY_LIST.length; i++) {
+        var c = COUNTRY_LIST[i];
+        if (reg !== 'ALL' && c.region !== reg) continue;
+        if (q && c.name.toLowerCase().indexOf(q) === -1 && c.en.toLowerCase().indexOf(q) === -1 && c.iso.toLowerCase().indexOf(q) === -1) continue;
+        shown++;
+        var locked = Boolean(taken[c.iso] && taken[c.iso] !== myId);
+        h += '<button type="button" data-pick-iso="' + c.iso + '" ' + (locked ? 'disabled' : '') + ' class="nation-card">' +
+          '<div class="row-between"><span style="font-size:24px;">' + c.flag + '</span><span class="badge mono">' + (locked ? '已選取' : c.iso) + '</span></div>' +
+          '<div style="font-size:14px;font-weight:900;margin-top:5px;">' + esc(c.name) + '</div>' +
+          '<div class="c-muted" style="font-size:10px;">' + esc(c.en) + ' ｜ ' + REGIME_LABEL[c.regime] + '</div>' +
+          '<div class="mono c-cyan" style="font-size:10px;margin-top:6px;">HP 1,000 ｜ $10,000M ｜ 核彈 3</div>' +
+        '</button>';
+      }
+      el('sel-count').textContent = '顯示 ' + shown + ' / ' + COUNTRY_LIST.length + ' 國';
+      grid.innerHTML = h;
+      qAll(grid, '[data-pick-iso]').forEach(function (b) {
+        b.addEventListener('click', function () { pickCountryAndStart(b.getAttribute('data-pick-iso')); });
+      });
+    }
+    function enterGameShell() {
+      hideEl('screen-login');
+      hideEl('screen-select');
+      showEl('game-shell', 'flex');
+      if (window.innerWidth >= 1024) showEl('left-dock', 'flex');
+      else hideEl('left-dock');
+      initWorldMap();
+      renderAll();
+    }
+    function renderTopHud() {
+      var p = getPlayer();
+      if (!p) return;
+      el('hud-flag').textContent = p.flag;
+      el('hud-nation-name').textContent = p.name;
+      el('hud-day').textContent = 'DAY ' + state.day;
+      var rem = 4 - (state.day % 4);
+      el('hud-election-cd').textContent = p.regime === 'authoritarian' ? '免大選' : ('選戰: ' + (rem === 4 ? '今日' : rem + '天後'));
+      el('hud-money').textContent = fmtMoney(p.money);
+      el('hud-hp').textContent = fmtNum(p.hp) + '/' + fmtNum(p.maxHp);
+      el('hud-army').textContent = Math.round(p.army / 1000) + 'K';
+      el('hud-nukes').textContent = fmtNum(p.nukes);
+      var df = calcDefcon(), dp = el('hud-defcon');
+      dp.textContent = 'DEFCON ' + df;
+      dp.className = 'badge mono defcon-' + df;
+      updateInboxBadge();
+    }
+    function renderDockLog() {
+      var box = el('dock-log');
+      if (!box) return;
+      var h = '', len = Math.min(12, state.logs.length);
+      for (var i = 0; i < len; i++) {
+        var l = state.logs[i];
+        var cls = l.tone === 'err' ? 'c-rose' : (l.tone === 'warn' ? 'c-amber' : (l.tone === 'ok' ? 'c-emerald' : ''));
+        h += '<div class="' + cls + '" style="padding:5px 7px;border-radius:8px;background-color:#060f21;border:1px solid #1e293b;">' +
+          '<span class="mono c-muted" style="font-size:9px;margin-right:4px;">[D' + l.day + ']</span>' + esc(l.text) + '</div>';
+      }
+      box.innerHTML = h || '<div class="c-muted">尚無動態</div>';
+    }
+    function renderLeftDock() {
+      var p = getPlayer();
+      if (!p) return;
+      el('dock-regime-badge').textContent = REGIME_LABEL[p.regime];
+      el('dock-support').textContent = '民意 ' + Math.round(p.support) + '%';
+      var st = [['🚜 坦克', p.tanks], ['✈️ 戰機', p.jets], ['🚢 艦艇', p.ships], ['🚀 飛彈', p.missiles], ['🛡️ 防空', p.aa], ['☢️ 核彈', p.nukes]];
+      if (p.drones) st.push(['🛸 無人機', p.drones]);
+      if (p.hypersonic) st.push(['🌠 極音速', p.hypersonic]);
+      if (p.aegis) st.push(['⚓ 神盾艦', p.aegis]);
+      if (p.bombers) st.push(['🦇 隱形機', p.bombers]);
+      var h = '';
+      for (var i = 0; i < st.length; i++) {
+        h += '<div style="padding:5px 8px;border-radius:8px;background-color:#060f21;border:1px solid #1e293b;display:flex;justify-content:space-between;"><span class="c-muted">' + st[i][0] + '</span><b>' + fmtNum(st[i][1]) + '</b></div>';
+      }
+      el('dock-arsenal-grid').innerHTML = h;
+      var th = '';
+      for (var t = 0; t < TECH_DEFS.length; t++) {
+        var td = TECH_DEFS[t];
+        if ((p.tech[td.key] || 0) > 0) th += '<span class="badge c-amber">' + td.icon + ' Lv.' + p.tech[td.key] + '</span>';
+      }
+      el('dock-tech-chips').innerHTML = th;
+      var occ = 0, allies = 0;
+      for (var ci = 0; ci < COUNTRY_LIST.length; ci++) {
+        var n = state.nations[COUNTRY_LIST[ci].iso];
+        if (n.occupiedBy === p.iso) occ++;
+        if (n.treaties.diplomatic || n.treaties.defense) allies++;
+      }
+      el('dock-income').textContent = '+' + fmtMoney(calcIncome(p));
+      el('dock-occupied').textContent = occ + ' 國';
+      el('dock-allies').textContent = allies + ' 國';
+      el('dock-wars').textContent = p.atWarWith.length + ' 場';
+      el('sel-new-regime').value = p.regime;
+      if (p.occupiedBy) {
+        var holder = state.nations[p.occupiedBy];
+        el('dock-occupied-by-box').textContent = '⚠️ 我方正被 ' + (holder ? holder.flag + ' ' + holder.name : '敵國') + ' 佔領！請點下方「🔥 武裝革命」光復獨立。';
+        showEl('dock-occupied-by-box', 'block');
+      } else hideEl('dock-occupied-by-box');
+      renderDockLog();
+    }
+    function selectTarget(iso, forceTab) {
+      if (!iso || !state.nations[iso]) return;
+      if (iso === state.playerIso) { toast('這是您目前統帥的國家（可從左側「總部」操作）', 'info'); return; }
+      var isNew = state.selectedIso !== iso;
+      state.selectedIso = iso;
+      if (forceTab) state.tgtTab = forceTab;
+      if (window.innerWidth < 1024) {
+        hideEl('left-dock');
+        showEl('target-backdrop', 'block');
+      }
+      showEl('target-drawer', 'flex');
+      refreshMapColors();
+      renderTargetDrawer();
+      if (isNew || forceTab) {
+        var ct = el('tgt-tab-content');
+        if (ct) ct.scrollTop = 0;
+      }
+      sfx.play('click');
+    }
+    function renderTargetDrawer() {
+      var p = getPlayer(), t = state.selectedIso ? state.nations[state.selectedIso] : null;
+      if (!p || !t) return;
+      var v = getViewStats(t);
+      el('tgt-flag').textContent = t.flag;
+      el('tgt-name').textContent = t.name;
+      el('tgt-iso').textContent = t.iso;
+      el('tgt-meta').textContent = t.region + ' ｜ ' + REGIME_LABEL[t.regime] + ' ｜ 好感 ' + (t.relation >= 0 ? '+' : '') + t.relation;
+      var pct = clamp((v.hp / Math.max(1, v.maxHp)) * 100, 0, 100);
+      el('tgt-hp-text').textContent = v.hp + ' / ' + v.maxHp;
+      el('tgt-hp-bar').style.width = pct + '%';
+      el('tgt-hp-bar').style.backgroundColor = pct > 60 ? '#10b981' : (pct > 30 ? '#f59e0b' : '#ef4444');
+      var b = [];
+      if (t.occupiedBy === p.iso) b.push('<span class="badge c-teal">🚩 我方佔領</span>');
+      if (p.atWarWith.indexOf(t.iso) !== -1) b.push('<span class="badge c-rose">⚔️ 交戰中</span>');
+      for (var i = 0; i < TREATY_DEFS.length; i++) {
+        var td = TREATY_DEFS[i];
+        if (t.treaties[td.key]) b.push('<span class="badge c-emerald">' + td.icon + ' ' + td.name + '</span>');
+      }
+      if (t.sanctioned) b.push('<span class="badge c-amber">⛔ 制裁中</span>');
+      el('tgt-badges').innerHTML = b.join('');
+      qAll(document, '.tab-btn').forEach(function (btn) {
+        if (btn.getAttribute('data-tgt-tab') === state.tgtTab) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      var body = el('tgt-tab-content');
+      if (state.tgtTab === 'attack') renderTgtAttack(body, p, t);
+      else if (state.tgtTab === 'diplo') renderTgtDiplo(body, p, t);
+      else if (state.tgtTab === 'gift') renderTgtGift(body, p, t);
+      else renderTgtIntel(body, p, t, v);
+    }
+    function renderTgtAttack(body, p, t) {
+      if (t.occupiedBy === p.iso) {
+        body.innerHTML = '<div class="card" style="text-align:center;border-color:#2dd4bf;display:flex;flex-direction:column;gap:10px;">' +
+          '<div style="font-size:36px;">🚩</div>' +
+          '<div class="c-teal" style="font-size:15px;font-weight:900;">' + esc(t.name) + ' 已由我方佔領</div>' +
+          '<div style="font-size:12px;color:#cbd5e1;">每日額外提供稅收 +$600M。</div>' +
+          '<button id="btn-rel-tgt" type="button" class="btn btn-emerald btn-full">🕊️ 釋放獨立並建交</button></div>';
+        on('btn-rel-tgt', 'click', function () { releaseNation(t.iso); });
+        return;
+      }
+      var list = [
+        { k: 'army', label: '🪖 陸軍進攻', sub: '耗 12K 兵力', ok: p.army >= 12000 },
+        { k: 'tanks', label: '🚜 裝甲突擊', sub: '耗 20 坦克', ok: p.tanks >= 20 },
+        { k: 'air', label: '✈️ 海空打擊', sub: '耗 15 戰機', ok: p.jets >= 15 },
+        { k: 'missile', label: '🚀 飛彈齊射', sub: '耗 10 飛彈', ok: p.missiles >= 10 }
+      ];
+      if (p.drones > 0) list.push({ k: 'drones', label: '🛸 無人機蜂群', sub: '耗 10 架次', ok: p.drones >= 10 });
+      if (p.hypersonic > 0) list.push({ k: 'hypersonic', label: '🌠 極音速飛彈', sub: '耗 5 枚', ok: p.hypersonic >= 5 });
+      if (p.aegis > 0) list.push({ k: 'aegis', label: '⚓ 神盾艦齊射', sub: '耗 2 艘', ok: p.aegis >= 2 });
+      if (p.bombers > 0) list.push({ k: 'bombers', label: '🦇 隱形轟炸機', sub: '耗 3 架', ok: p.bombers >= 3 });
+      var h = '<div class="grid-2">';
+      for (var i = 0; i < list.length; i++) {
+        var a = list[i];
+        h += '<button type="button" data-atk-mode="' + a.k + '" ' + (a.ok ? '' : 'disabled') + ' class="btn" style="flex-direction:column;align-items:flex-start;padding:10px;height:auto;">' +
+          '<span style="font-size:12px;">' + a.label + '</span>' +
+          '<span class="c-muted" style="font-size:10px;font-weight:500;">' + a.sub + '</span></button>';
+      }
+      h += '</div>';
+      h += '<button type="button" data-atk-mode="nuke" ' + (p.nukes >= 1 ? '' : 'disabled') + ' class="btn btn-rose btn-full" style="padding:11px;font-size:13px;">' +
+        '☢️ 戰略核彈打擊（耗 1 核彈' + (t.treaties.noNuke || state.un.globalNoNuke ? '・將破約！' : '') + '）</button>';
+      h += '<div class="card" style="border-color:rgba(45,212,191,0.42);display:flex;flex-direction:column;gap:8px;">' +
+        '<div class="c-teal" style="font-size:11px;font-weight:800;">佔領領土與投降</div>' +
+        '<button id="btn-occ-tgt" type="button" class="btn btn-teal btn-full">🚩 派兵佔領（需 HP ≤ 250 / 15K 兵）</button>' +
+        '<div class="grid-2">' +
+          '<button id="btn-req-sur" type="button" class="btn btn-amber btn-sm">要求對方投降</button>' +
+          '<button id="btn-pl-sur" type="button" class="btn btn-sm">賠款停戰</button>' +
+        '</div>' +
+        '<button id="btn-pl-uncond" type="button" class="btn btn-rose btn-sm btn-full">🏳️ 我方無條件投降</button>' +
+      '</div>';
+      body.innerHTML = h;
+      qAll(body, '[data-atk-mode]').forEach(function (b) {
+        b.addEventListener('click', function () { executeAttack(t.iso, b.getAttribute('data-atk-mode')); });
+      });
+      on('btn-occ-tgt', 'click', function () { occupyNation(t.iso, false); });
+      on('btn-req-sur', 'click', function () { reqSurrender(t.iso); });
+      on('btn-pl-sur', 'click', function () { playerSurrender(t.iso, false); });
+      on('btn-pl-uncond', 'click', function () { playerSurrender(t.iso, true); });
+    }
+    function renderTgtDiplo(body, p, t) {
+      var h = '<button id="btn-quick-meet" type="button" class="btn btn-primary btn-full" style="padding:10px;">🤝 一鍵召開高層會議（按一下即完成）</button>';
+      for (var i = 0; i < TREATY_DEFS.length; i++) {
+        var td = TREATY_DEFS[i], signed = Boolean(t.treaties[td.key]);
+        h += '<div class="card row-between" style="padding:9px 11px;">' +
+          '<span class="' + (signed ? 'c-emerald' : '') + '" style="font-size:12px;font-weight:800;">' + td.icon + ' ' + td.name + (signed ? '（生效中）' : '') + '</span>' +
+          (signed ?
+            '<button type="button" data-brk-t="' + td.key + '" class="btn btn-rose btn-sm">破約</button>' :
+            '<button type="button" data-add-t="' + td.key + '" class="btn btn-emerald btn-sm">提出簽約</button>') +
+        '</div>';
+      }
+      h += '<div class="grid-2">' +
+        '<button id="btn-aid-money" type="button" class="btn btn-sm">💰 金援 $1,000M</button>' +
+        '<button id="btn-sanc" type="button" class="btn btn-sm">' + (t.sanctioned ? '解除經濟制裁' : '⛔ 經濟制裁') + '</button>' +
+      '</div>';
+      h += '<button id="btn-recon" type="button" class="btn btn-indigo btn-full">🛰️ 衛星偵察（$500M 解鎖軍情）</button>';
+      if (p.atWarWith.indexOf(t.iso) !== -1) {
+        h += '<button id="btn-ceasefire" type="button" class="btn btn-emerald btn-full">🕊️ 提議和平停戰</button>';
+      }
+      body.innerHTML = h;
+      on('btn-quick-meet', 'click', function () { holdMeeting(t.iso); });
+      qAll(body, '[data-add-t]').forEach(function (b) { b.addEventListener('click', function () { proposeTreaty(t.iso, b.getAttribute('data-add-t')); }); });
+      qAll(body, '[data-brk-t]').forEach(function (b) { b.addEventListener('click', function () { breakTreaty(t.iso, b.getAttribute('data-brk-t')); }); });
+      on('btn-aid-money', 'click', function () {
+        if (p.money < 1000) { toast('預算不足 $1,000M', 'err'); return; }
+        p.money -= 1000; t.money += 1000; t.relation = clamp(t.relation + 18, -100, 100);
+        toast('💰 已金援 ' + t.name + ' $1,000M，好感 +18', 'ok');
+        renderAll(); saveGame();
+      });
+      on('btn-sanc', 'click', function () {
+        t.sanctioned = !t.sanctioned; t.relation = clamp(t.relation + (t.sanctioned ? -18 : 10), -100, 100);
+        toast(t.sanctioned ? '已制裁 ' + t.name : '已解除對 ' + t.name + ' 的制裁', 'info');
+        renderAll(); saveGame();
+      });
+      on('btn-recon', 'click', function () {
+        if (p.money < 500) { toast('偵察需要 $500M', 'err'); return; }
+        p.money -= 500; t.recon = true;
+        toast('🛰️ 已完成衛星偵察！請至「軍情」分頁查看', 'ok');
+        state.tgtTab = 'intel'; renderTargetDrawer(); renderTopHud(); saveGame();
+      });
+      on('btn-ceasefire', 'click', function () {
+        if (Math.random() < 0.65 || t.relation > -20) {
+          setWar(p.iso, t.iso, false);
+          toast('🕊️ ' + t.name + ' 同意和平停戰！', 'ok');
+          addInbox({ kind: 'diplo', title: '🕊️ 停戰：' + p.flag + ' ' + p.name + ' ↔ ' + t.flag + ' ' + t.name, body: '雙方結束衝突，恢復和平。', isoA: p.iso, isoB: t.iso });
+        } else toast(t.name + ' 拒絕停戰', 'warn');
+        renderAll(); saveGame();
+      });
+    }
+    function renderTgtGift(body, p, t) {
+      var h = '<div style="font-size:12px;color:#cbd5e1;">直接贈送武器給 ' + t.flag + ' <b>' + esc(t.name) + '</b>（立即提升邦交好感）：</div>';
+      for (var i = 0; i < GIFT_ITEMS.length; i++) {
+        var gi = GIFT_ITEMS[i], have = p[gi.key] || 0;
+        if (have <= 0 && (gi.key === 'drones' || gi.key === 'hypersonic' || gi.key === 'aegis' || gi.key === 'bombers')) continue;
+        h += '<div class="card row-between" style="padding:8px 10px;">' +
+          '<div style="font-size:12px;">' + gi.icon + ' <b>' + gi.name + '</b> <span class="mono c-muted" style="font-size:10px;">庫存 ' + fmtNum(have) + '</span></div>' +
+          '<button type="button" data-qgift="' + gi.key + '" ' + (have < gi.step ? 'disabled' : '') + ' class="btn btn-pink btn-sm">贈 +' + fmtNum(gi.step) + '</button>' +
+        '</div>';
+      }
+      h += '<input id="tgt-gift-note" type="text" placeholder="附帶留言（選填，例：祝兩國友誼長存）" style="width:100%;" />';
+      body.innerHTML = h;
+      qAll(body, '[data-qgift]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var key = b.getAttribute('data-qgift'), gi = null;
+          for (var j = 0; j < GIFT_ITEMS.length; j++) if (GIFT_ITEMS[j].key === key) gi = GIFT_ITEMS[j];
+          if (!gi) return;
+          var mp = {}; mp[key] = gi.step;
+          sendGift(t.iso, mp, (el('tgt-gift-note') ? el('tgt-gift-note').value : '').trim());
+        });
+      });
+    }
+    function renderTgtIntel(body, p, t, v) {
+      var wl = Boolean(state.autoDef.whitelist && state.autoDef.whitelist[t.iso]);
+      var cur = (state.autoDef.custom && state.autoDef.custom[t.iso]) || '';
+      var opts = [['','跟隨全域預設'],['none','不自動反擊'],['army','自動派兵'],['missile','自動發射飛彈'],['army_missile','派兵 + 飛彈'],['nuke','自動核反擊'],['mad','全面毀滅 (MAD)']];
+      var optHtml = '';
+      for (var i = 0; i < opts.length; i++) optHtml += '<option value="' + opts[i][0] + '" ' + (cur === opts[i][0] ? 'selected' : '') + '>' + opts[i][1] + '</option>';
+      body.innerHTML =
+        '<div class="card mono" style="font-size:12px;display:flex;flex-direction:column;gap:5px;">' +
+          '<div class="c-cyan" style="font-family:inherit;font-size:11px;font-weight:800;margin-bottom:3px;">' + (t.recon ? '🛰️ 衛星偵察完整報告' : '公開軍情評估') + '</div>' +
+          '<div class="row-between"><span class="c-muted">國防資金</span><span>' + fmtMoney(v.money) + '</span></div>' +
+          '<div class="row-between"><span class="c-muted">陸軍兵力</span><span>' + fmtNum(v.army) + '</span></div>' +
+          '<div class="row-between"><span class="c-muted">坦克 / 戰機</span><span>' + v.tanks + ' / ' + v.jets + '</span></div>' +
+          '<div class="row-between"><span class="c-muted">艦艇 / 飛彈</span><span>' + v.ships + ' / ' + v.missiles + '</span></div>' +
+          '<div class="row-between"><span class="c-muted">防空 / 核彈</span><span>' + v.aa + ' / ' + v.nukes + '</span></div>' +
+        '</div>' +
+        '<div class="card" style="border-color:rgba(45,212,191,0.42);display:flex;flex-direction:column;gap:8px;">' +
+          '<div class="c-teal" style="font-size:11px;font-weight:800;">⚙️ 針對此國的離線自動反擊規則</div>' +
+          '<select id="tgt-ad-rule" style="width:100%;">' + optHtml + '</select>' +
+          '<label style="display:flex;align-items:center;gap:8px;font-size:12px;cursor:pointer;">' +
+            '<input id="tgt-wl" type="checkbox" ' + (wl ? 'checked' : '') + ' /> 加入豁免白名單（不自動反擊此國）' +
+          '</label></div>';
+      on('tgt-ad-rule', 'change', function (ev) {
+        if (!ev.target.value) delete state.autoDef.custom[t.iso];
+        else state.autoDef.custom[t.iso] = ev.target.value;
+        toast('已儲存對 ' + t.name + ' 的反擊規則', 'ok'); saveGame();
+      });
+      on('tgt-wl', 'change', function (ev) {
+        if (ev.target.checked) state.autoDef.whitelist[t.iso] = true;
+        else delete state.autoDef.whitelist[t.iso];
+        toast(ev.target.checked ? '已加入白名單' : '已移出白名單', 'info'); saveGame();
+      });
+    }
+    function renderInboxModal() {
+      var box = el('inbox-list');
+      if (!box) return;
+      var flt = state.inboxFilter;
+      qAll(document, '.inbox-flt-btn').forEach(function (b) {
+        b.className = 'btn btn-sm inbox-flt-btn' + (b.getAttribute('data-inbox-filter') === flt ? ' btn-indigo' : '');
+      });
+      var h = '';
+      for (var i = 0; i < state.inbox.length; i++) {
+        var m = state.inbox[i];
+        if (flt !== 'all' && m.kind !== flt) continue;
+        m.read = true;
+        var extra = '';
+        if (m.kind === 'gift' && !m.claimed && m.gift) {
+          var ks = Object.keys(m.gift), arr = [];
+          for (var j = 0; j < ks.length; j++) {
+            var lbl = ks[j];
+            for (var g = 0; g < GIFT_ITEMS.length; g++) if (GIFT_ITEMS[g].key === ks[j]) lbl = GIFT_ITEMS[g].icon + GIFT_ITEMS[g].name;
+            arr.push(lbl + '×' + fmtNum(m.gift[ks[j]]));
+          }
+          extra = '<div style="margin-top:7px;padding:8px;border-radius:10px;background-color:#3a103f;border:1px solid #d946ef;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
+            '<span class="c-pink" style="font-size:11px;font-weight:700;">' + arr.join('、') + '</span>' +
+            '<button type="button" data-claim-m="' + esc(m.id) + '" class="btn btn-pink btn-sm">🎁 領取禮物</button></div>';
+        } else if (m.kind === 'gift' && m.claimed) {
+          extra = '<div class="c-emerald" style="margin-top:5px;font-size:10px;font-weight:700;">✅ 已領取入庫' +
+            (m.fromIso ? ' <button type="button" data-reply-gift="' + m.fromIso + '" class="btn btn-sm" style="margin-left:6px;padding:2px 7px;min-height:24px;font-size:10px;">↩ 回贈軍武</button>' : '') + '</div>';
+        }
+        if (m.kind === 'proposal' && !m.resolved && m.treatyKey && m.fromIso) {
+          extra = '<div style="margin-top:7px;display:flex;gap:8px;">' +
+            '<button type="button" data-acc-p="' + esc(m.id) + '" class="btn btn-emerald btn-sm">✅ 同意簽署</button>' +
+            '<button type="button" data-rej-p="' + esc(m.id) + '" class="btn btn-sm">婉拒</button></div>';
+        }
+        var jump = (m.isoA || m.isoB) ? '<div class="row-wrap" style="margin-top:6px;">' +
+          (m.isoA && m.isoA !== state.playerIso ? '<button type="button" data-jump-iso="' + m.isoA + '" class="btn btn-sm" style="padding:3px 7px;min-height:26px;font-size:10px;">查看 ' + esc((state.nations[m.isoA] || {}).name || m.isoA) + '</button>' : '') +
+          (m.isoB && m.isoB !== state.playerIso && m.isoB !== m.isoA ? '<button type="button" data-jump-iso="' + m.isoB + '" class="btn btn-sm" style="padding:3px 7px;min-height:26px;font-size:10px;">查看 ' + esc((state.nations[m.isoB] || {}).name || m.isoB) + '</button>' : '') +
+        '</div>' : '';
+        h += '<div class="card">' +
+          '<div class="row-between" style="align-items:flex-start;">' +
+            '<div style="font-size:12px;font-weight:900;color:#fff;">' + esc(m.title) + '</div>' +
+            '<span class="mono c-muted" style="font-size:10px;white-space:nowrap;">D' + m.day + ' ' + m.time + '</span>' +
+          '</div>' +
+          '<div style="font-size:11px;color:#cbd5e1;margin-top:4px;">' + esc(m.body) + '</div>' + extra + jump + '</div>';
+      }
+      box.innerHTML = h || '<div class="c-muted" style="text-align:center;padding:24px;">此分類目前沒有信件</div>';
+      qAll(box, '[data-claim-m]').forEach(function (b) { b.addEventListener('click', function () { claimGift(b.getAttribute('data-claim-m')); }); });
+      qAll(box, '[data-reply-gift]').forEach(function (b) { b.addEventListener('click', function () { closeModal('modal-inbox'); selectTarget(b.getAttribute('data-reply-gift'), 'gift'); }); });
+      qAll(box, '[data-jump-iso]').forEach(function (b) { b.addEventListener('click', function () { closeModal('modal-inbox'); selectTarget(b.getAttribute('data-jump-iso'), 'diplo'); }); });
+      qAll(box, '[data-acc-p]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-acc-p');
+          for (var j = 0; j < state.inbox.length; j++) {
+            var mm = state.inbox[j];
+            if (mm.id === id && state.nations[mm.fromIso]) {
+              state.nations[mm.fromIso].treaties[mm.treatyKey] = true;
+              mm.resolved = true;
+              broadcastNet({ type: 'TREATY_ACCEPT', fromIso: state.playerIso, toIso: mm.fromIso, treatyKey: mm.treatyKey });
+              toast('✅ 已同意並正式生效！', 'ok');
+              renderInboxModal(); renderAll(); saveGame();
+            }
+          }
+        });
+      });
+      qAll(box, '[data-rej-p]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-rej-p');
+          for (var j = 0; j < state.inbox.length; j++) if (state.inbox[j].id === id) state.inbox[j].resolved = true;
+          toast('已婉拒提案', 'info'); renderInboxModal();
+        });
+      });
+      updateInboxBadge();
+    }
+    function renderShopModal() {
+      var p = getPlayer();
+      if (!p) return;
+      el('shop-money-pill').textContent = fmtMoney(p.money);
+      qAll(document, '.shop-tab-btn').forEach(function (b) {
+        b.className = 'btn btn-sm shop-tab-btn' + (b.getAttribute('data-shop-tab') === state.shopTab ? ' btn-amber' : '');
+      });
+      var body = el('shop-body');
+      if (state.shopTab === 'buy') {
+        var h = '<div class="grid-shop">';
+        for (var i = 0; i < BUY_DEFS.length; i++) {
+          var d = BUY_DEFS[i], locked = d.techReq && (p.tech[d.techReq] || 0) < 1;
+          h += '<div class="card" style="display:flex;flex-direction:column;gap:6px;">' +
+            '<div class="row-between"><span style="font-size:24px;">' + d.icon + '</span><span class="mono c-muted" style="font-size:10px;">庫存 ' + fmtNum(p[d.key] || 0) + '</span></div>' +
+            '<div style="font-size:13px;font-weight:900;color:#fff;">' + d.name + '</div>' +
+            '<div class="mono c-cyan" style="font-size:11px;">' + d.unit + '</div>' +
+            '<button type="button" data-buy-k="' + d.key + '" ' + (locked ? 'disabled' : '') + ' class="btn ' + (locked ? '' : 'btn-amber') + ' btn-full" style="margin-top:auto;">' +
+              (locked ? '需先研發科技解鎖' : '購買 ' + fmtMoney(d.cost)) + '</button></div>';
+        }
+        h += '</div>';
+        body.innerHTML = h;
+        qAll(body, '[data-buy-k]').forEach(function (b) { b.addEventListener('click', function () { buyUnit(b.getAttribute('data-buy-k')); }); });
+      } else {
+        var th = '<div class="grid-2" style="gap:10px;">';
+        for (var j = 0; j < TECH_DEFS.length; j++) {
+          var td = TECH_DEFS[j], lv = p.tech[td.key] || 0, maxd = lv >= 3;
+          th += '<div class="card" style="display:flex;flex-direction:column;gap:8px;">' +
+            '<div class="row-between"><b style="font-size:13px;">' + td.icon + ' ' + td.name + '</b><span class="badge c-cyan">Lv.' + lv + '/3</span></div>' +
+            '<div style="font-size:11px;color:#cbd5e1;">' + td.desc + '</div>' +
+            '<div class="bar-bg"><div class="bar-fill" style="width:' + Math.round((lv / 3) * 100) + '%;background-color:#22d3ee;"></div></div>' +
+            '<button type="button" data-tech-k="' + td.key + '" ' + (maxd ? 'disabled' : '') + ' class="btn ' + (maxd ? 'btn-emerald' : 'btn-primary') + ' btn-full" style="margin-top:auto;">' +
+              (maxd ? '✅ 已達最高階' : '🔬 研發 Lv.' + (lv + 1) + '（' + fmtMoney(td.costs[lv]) + '）') + '</button></div>';
+        }
+        th += '</div>';
+        body.innerHTML = th;
+        qAll(body, '[data-tech-k]').forEach(function (b) { b.addEventListener('click', function () { researchTech(b.getAttribute('data-tech-k')); }); });
+      }
+    }
+    function renderGiftHubModal() {
+      var p = getPlayer(), body = el('gift-hub-body');
+      if (!p || !body) return;
+      var opts = '';
+      for (var i = 0; i < COUNTRY_LIST.length; i++) {
+        var c = COUNTRY_LIST[i];
+        if (c.iso === p.iso) continue;
+        opts += '<option value="' + c.iso + '" ' + (state.selectedIso === c.iso ? 'selected' : '') + '>' + c.flag + ' ' + esc(c.name) + ' (' + c.iso + ')</option>';
+      }
+      var grid = '<div class="grid-2">';
+      for (var j = 0; j < GIFT_ITEMS.length; j++) {
+        var gi = GIFT_ITEMS[j];
+        grid += '<div class="card" style="padding:9px;">' +
+          '<div style="font-size:12px;font-weight:800;">' + gi.icon + ' ' + gi.name + '</div>' +
+          '<div class="mono c-muted" style="font-size:10px;">可用 ' + fmtNum(p[gi.key] || 0) + '</div>' +
+          '<input type="number" min="0" max="' + (p[gi.key] || 0) + '" value="0" data-gh-q="' + gi.key + '" style="width:100%;margin-top:5px;" /></div>';
+      }
+      grid += '</div>';
+      body.innerHTML = '<div><label style="display:block;font-size:11px;color:#cbd5e1;margin-bottom:4px;">選擇受贈國家</label><select id="gh-tgt" style="width:100%;">' + opts + '</select></div>' +
+        grid + '<input id="gh-note" type="text" placeholder="附帶贈禮留言..." style="width:100%;" />' +
+        '<button id="btn-gh-send" type="button" class="btn btn-pink btn-full" style="padding:10px;">🎁 立即空投贈送武器</button>';
+      on('btn-gh-send', 'click', function () {
+        var tgt = el('gh-tgt').value, mp = {};
+        qAll(body, '[data-gh-q]').forEach(function (inp) {
+          var v = Math.max(0, Math.floor(Number(inp.value) || 0));
+          if (v > 0) mp[inp.getAttribute('data-gh-q')] = v;
+        });
+        if (sendGift(tgt, mp, (el('gh-note').value || '').trim())) closeModal('modal-gift');
+      });
+    }
+    function renderWarModal() {
+      var p = getPlayer(), body = el('war-body');
+      if (!p || !body) return;
+      var occ = [], wars = [];
+      for (var i = 0; i < COUNTRY_LIST.length; i++) {
+        var n = state.nations[COUNTRY_LIST[i].iso];
+        if (n.occupiedBy === p.iso) occ.push(n);
+      }
+      for (var w = 0; w < p.atWarWith.length; w++) if (state.nations[p.atWarWith[w]]) wars.push(state.nations[p.atWarWith[w]]);
+      var h = '<div class="grid-3" style="text-align:center;">' +
+        '<div class="card"><div class="c-rose" style="font-size:22px;font-weight:900;">' + wars.length + '</div><div class="c-muted" style="font-size:10px;">進行中戰線</div></div>' +
+        '<div class="card"><div class="c-teal" style="font-size:22px;font-weight:900;">' + occ.length + '</div><div class="c-muted" style="font-size:10px;">已佔領領土</div></div>' +
+        '<div class="card"><div class="c-amber" style="font-size:22px;font-weight:900;">' + fmtNum(state.casualties) + '</div><div class="c-muted" style="font-size:10px;">累積敵軍戰損</div></div></div>';
+      h += '<div class="c-rose" style="font-size:12px;font-weight:900;">⚔️ 交戰戰線</div>';
+      if (!wars.length) h += '<div class="card c-muted" style="font-size:12px;">目前沒有交戰中的敵國。</div>';
+      for (var j = 0; j < wars.length; j++) {
+        var en = wars[j], v = getViewStats(en), pct = clamp((v.hp / Math.max(1, v.maxHp)) * 100, 0, 100);
+        h += '<div class="card row-between" style="flex-wrap:wrap;">' +
+          '<div style="flex:1;min-width:155px;"><div style="font-size:12px;font-weight:900;">' + en.flag + ' ' + esc(en.name) + '（HP ' + v.hp + '/' + v.maxHp + '）</div>' +
+          '<div class="bar-bg" style="margin-top:4px;"><div class="bar-fill" style="width:' + pct + '%;background-color:#e11d48;"></div></div></div>' +
+          '<div class="row-wrap">' +
+            '<button type="button" data-w-go="' + en.iso + '" class="btn btn-primary btn-sm">鎖定</button>' +
+            (v.hp <= 250 ? '<button type="button" data-w-occ="' + en.iso + '" class="btn btn-teal btn-sm">佔領</button>' : '') +
+            '<button type="button" data-w-sur="' + en.iso + '" class="btn btn-sm">賠款停戰</button>' +
+          '</div></div>';
+      }
+      h += '<div class="c-teal" style="font-size:12px;font-weight:900;">🚩 已佔領領土</div>';
+      if (!occ.length) h += '<div class="card c-muted" style="font-size:12px;">尚未佔領其他國家（敵 HP ≤ 250 可派兵佔領，0 自動佔領）。</div>';
+      for (var k = 0; k < occ.length; k++) {
+        var oc = occ[k];
+        h += '<div class="card row-between"><span>' + oc.flag + ' <b>' + esc(oc.name) + '</b>（+$600M/日）</span>' +
+          '<button type="button" data-w-rel="' + oc.iso + '" class="btn btn-emerald btn-sm">釋放獨立</button></div>';
+      }
+      body.innerHTML = h;
+      qAll(body, '[data-w-go]').forEach(function (b) { b.addEventListener('click', function () { closeModal('modal-war'); selectTarget(b.getAttribute('data-w-go'), 'attack'); }); });
+      qAll(body, '[data-w-occ]').forEach(function (b) { b.addEventListener('click', function () { occupyNation(b.getAttribute('data-w-occ'), false); renderWarModal(); }); });
+      qAll(body, '[data-w-sur]').forEach(function (b) { b.addEventListener('click', function () { playerSurrender(b.getAttribute('data-w-sur'), false); renderWarModal(); }); });
+      qAll(body, '[data-w-rel]').forEach(function (b) { b.addEventListener('click', function () { releaseNation(b.getAttribute('data-w-rel')); renderWarModal(); }); });
+    }
+    function renderUNModal() {
+      var p = getPlayer(), body = el('un-body');
+      if (!p || !body) return;
+      if (!state.un.founded) {
+        body.innerHTML = '<div class="card" style="text-align:center;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:center;">' +
+          '<div style="font-size:44px;">🏛️</div>' +
+          '<div style="font-size:16px;font-weight:900;">尚未創立聯合國</div>' +
+          '<div style="font-size:12px;color:#cbd5e1;">耗資 $2,000M 由貴國擔任創始主席國，可招募會員國並表決維和停火、全球禁核與國際制裁！</div>' +
+          '<button id="btn-found-un" type="button" class="btn btn-primary">🏛️ 耗資 $2,000M 創立聯合國</button></div>';
+        on('btn-found-un', 'click', function () {
+          if (p.money < 2000) { toast('預算不足 $2,000M', 'err'); return; }
+          p.money -= 2000; state.un.founded = true; state.un.founderIso = p.iso;
+          state.un.members = [p.iso, 'USA', 'FRA', 'JPN', 'DEU'].filter(function (v, i, a) { return a.indexOf(v) === i && state.nations[v]; });
+          sfx.play('buy'); toast('🏛️ 聯合國成立！您擔任創始主席國', 'ok');
+          renderUNModal(); renderTopHud(); saveGame();
+        });
+        return;
+      }
+      var founder = state.nations[state.un.founderIso];
+      var h = '<div class="card row-between" style="flex-wrap:wrap;border-color:rgba(56,189,248,0.45);">' +
+        '<div><div class="c-cyan" style="font-size:13px;font-weight:900;">🏛️ 聯合國運作中（創始國：' + (founder ? founder.flag + ' ' + founder.name : '國際') + '）</div>' +
+        '<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">會員數：' + state.un.members.length + ' 國 ｜ 全球禁核：' + (state.un.globalNoNuke ? '✅ 生效中' : '尚未通過') + '</div></div>' +
+        '<button id="btn-un-add" type="button" class="btn btn-primary btn-sm">➕ 招募 3 國</button></div>';
+      h += '<div class="grid-2" style="gap:10px;">';
+      for (var i = 0; i < UN_RESOLUTIONS.length; i++) {
+        var r = UN_RESOLUTIONS[i];
+        h += '<div class="card" style="display:flex;flex-direction:column;gap:7px;">' +
+          '<b style="font-size:12px;">' + r.name + '</b>' +
+          '<div style="font-size:11px;color:#cbd5e1;">' + r.desc + '</div>' +
+          '<button type="button" data-un-r="' + r.id + '" class="btn btn-primary btn-sm btn-full" style="margin-top:auto;">提案表決 ' + fmtMoney(r.cost) + '</button></div>';
+      }
+      h += '</div>';
+      body.innerHTML = h;
+      on('btn-un-add', 'click', function () {
+        var add = 0;
+        for (var k = 0; k < COUNTRY_LIST.length && add < 3; k++) {
+          if (state.un.members.indexOf(COUNTRY_LIST[k].iso) === -1) { state.un.members.push(COUNTRY_LIST[k].iso); add++; }
+        }
+        toast('已招募 ' + add + ' 個新會員國', 'ok'); renderUNModal(); saveGame();
+      });
+      qAll(body, '[data-un-r]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var id = b.getAttribute('data-un-r'), res = null;
+          for (var j = 0; j < UN_RESOLUTIONS.length; j++) if (UN_RESOLUTIONS[j].id === id) res = UN_RESOLUTIONS[j];
+          if (!res) return;
+          if (p.money < res.cost) { toast('預算不足 ' + fmtMoney(res.cost), 'err'); return; }
+          p.money -= res.cost;
+          if (id === 'ceasefire') { p.atWarWith.slice().forEach(function (iso) { setWar(p.iso, iso, false); }); p.hp = Math.min(p.maxHp, p.hp + 120); }
+          else if (id === 'nonuke') { state.un.globalNoNuke = true; state.un.members.forEach(function (iso) { if (state.nations[iso] && iso !== p.iso) state.nations[iso].treaties.noNuke = true; }); }
+          else if (id === 'aid') p.money += 1500;
+          else if (id === 'sanction') p.atWarWith.forEach(function (iso) { state.nations[iso].money = Math.max(0, state.nations[iso].money - 2000); state.nations[iso].sanctioned = true; });
+          addInbox({ kind: 'diplo', title: '🏛️ 聯合國決議通過：' + res.name, body: '由 ' + p.flag + ' ' + p.name + ' 提出並通過。', isoA: p.iso });
+          sfx.play('gift'); toast('🏛️ 決議通過：' + res.name, 'ok'); renderUNModal(); renderAll(); saveGame();
+        });
+      });
+    }
+    function renderAutoDefModal() {
+      var body = el('autodef-body');
+      if (!body) return;
+      var ad = state.autoDef;
+      function selHtml(id, val) {
+        var opts = [['none','不自動反擊'],['army','自動派兵'],['missile','自動發射飛彈'],['army_missile','派兵 + 飛彈'],['nuke','自動核反擊'],['mad','全面核毀滅 (MAD)']];
+        var s = '<select id="' + id + '">';
+        for (var i = 0; i < opts.length; i++) s += '<option value="' + opts[i][0] + '" ' + (val === opts[i][0] ? 'selected' : '') + '>' + opts[i][1] + '</option>';
+        return s + '</select>';
+      }
+      body.innerHTML =
+        '<label class="card row-between" style="cursor:pointer;border-color:rgba(45,212,191,0.45);">' +
+          '<div><div class="c-teal" style="font-size:13px;font-weight:900;">啟用離線無人值守自動反擊</div><div style="font-size:11px;color:#cbd5e1;">把戰況快照分享給朋友後，你不在線遭襲也會自動還擊！</div></div>' +
+          '<input id="ad-on" type="checkbox" ' + (ad.enabled ? 'checked' : '') + ' /></label>' +
+        '<div class="card row-between"><span>🪖 遭陸軍進攻</span>' + selHtml('ad-army', ad.onArmy) + '</div>' +
+        '<div class="card row-between"><span>✈️ 遭海空打擊</span>' + selHtml('ad-air', ad.onAir) + '</div>' +
+        '<div class="card row-between"><span>🚀 遭飛彈襲擊</span>' + selHtml('ad-missile', ad.onMissile) + '</div>' +
+        '<div class="card row-between"><span>☢️ 遭核彈襲擊</span>' + selHtml('ad-nuke', ad.onNuke) + '</div>' +
+        '<button id="btn-ad-sim" type="button" class="btn btn-amber btn-full" style="padding:10px;">🧪 模擬離線遭襲測試（立即播放攔截與自動反擊）</button>';
+      on('ad-on', 'change', function (e) { ad.enabled = e.target.checked; saveGame(); });
+      on('ad-army', 'change', function (e) { ad.onArmy = e.target.value; saveGame(); });
+      on('ad-air', 'change', function (e) { ad.onAir = e.target.value; saveGame(); });
+      on('ad-missile', 'change', function (e) { ad.onMissile = e.target.value; saveGame(); });
+      on('ad-nuke', 'change', function (e) { ad.onNuke = e.target.value; saveGame(); });
+      on('btn-ad-sim', 'click', function () {
+        closeModal('modal-autodef');
+        var p = getPlayer(); if (!p) return;
+        var foes = COUNTRY_LIST.filter(function (c) { return c.iso !== p.iso && c.iso !== 'GBR'; });
+        var atk = state.nations[foes[Math.floor(Math.random() * foes.length)].iso];
+        setWar(p.iso, atk.iso, true);
+        spawnArc(atk.iso, p.iso, '#f43f5e', 2.8);
+        setTimeout(function () { spawnBlast(p.iso, 'hit'); }, 300);
+        toast('🧪 模擬遭 ' + atk.name + ' 飛彈襲擊！啟動自動防衛反擊...', 'warn');
+        runAutoDefense(atk.iso, 'missile');
+      });
+    }
+    function renderFindModal() {
+      var q = (el('find-input') ? el('find-input').value : '').trim().toLowerCase();
+      var box = el('find-list');
+      if (!box) return;
+      var h = '';
+      for (var i = 0; i < COUNTRY_LIST.length; i++) {
+        var c = COUNTRY_LIST[i];
+        if (q && c.name.toLowerCase().indexOf(q) === -1 && c.en.toLowerCase().indexOf(q) === -1 && c.iso.toLowerCase().indexOf(q) === -1) continue;
+        h += '<button type="button" data-f-iso="' + c.iso + '" class="btn row-between btn-full" style="padding:8px 11px;">' +
+          '<span>' + c.flag + ' <b>' + esc(c.name) + '</b> <span class="c-muted" style="font-weight:400;">' + esc(c.en) + '</span></span>' +
+          '<span class="mono c-cyan" style="font-size:10px;">' + c.iso + '</span></button>';
+      }
+      box.innerHTML = h || '<div class="c-muted" style="text-align:center;padding:18px;">找不到符合的國家</div>';
+      qAll(box, '[data-f-iso]').forEach(function (b) {
+        b.addEventListener('click', function () { closeModal('modal-find'); selectTarget(b.getAttribute('data-f-iso')); });
+      });
+    }
+    function buildSnapshotPayload() {
+      var p = getPlayer();
+      if (!p) return '';
+      var snap = { v: 1, playerIso: p.iso, day: state.day, nations: {}, autoDef: state.autoDef, un: state.un };
+      for (var i = 0; i < COUNTRY_LIST.length; i++) {
+        var c = COUNTRY_LIST[i], n = state.nations[c.iso];
+        if (isSpecial(c.iso) && state.playerIso !== c.iso) {
+          var copyN = objCopy(n); copyN.hp = 1000; copyN.maxHp = 1000; copyN.nukes = 3; copyN.money = 10000; copyN.army = 100000;
+          snap.nations[c.iso] = copyN;
+        } else snap.nations[c.iso] = n;
+      }
+      var code = '#snap=' + b64Enc(JSON.stringify(snap));
+      return (window.location.href && window.location.href.indexOf('http') === 0) ? (window.location.href.split('#')[0] + code) : code;
+    }
+    function renderOnlineModal() {
+      var body = el('online-body');
+      if (!body) return;
+      var connCnt = state.online.conns.filter(function (c) { return c && c.open; }).length;
+      body.innerHTML =
+        '<div class="card" style="border-color:rgba(16,185,129,0.45);display:flex;flex-direction:column;gap:8px;">' +
+          '<div class="row-between"><span class="c-emerald" style="font-size:13px;font-weight:900;">1️⃣ 多人好友即時連線房（支援 3 人以上同房）</span><span class="badge c-emerald">連線 ' + connCnt + ' 人</span></div>' +
+          '<div class="c-muted" style="font-size:11px;">目前狀態：<b id="net-status-txt" class="c-cyan">' + esc(state.online.status) + '</b></div>' +
+          '<div class="row-wrap">' +
+            '<button id="btn-host-room" type="button" class="btn btn-emerald btn-sm">建立多人房間</button>' +
+            '<input id="join-room-input" type="text" placeholder="貼上房主房號..." style="flex:1;min-width:130px;" />' +
+            '<button id="btn-join-room" type="button" class="btn btn-primary btn-sm">加入房間</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;margin-top:2px;">' +
+            '<input id="world-chat-inp" type="text" placeholder="廣播世界頻道訊息給所有連線朋友..." style="flex:1;min-width:0;" />' +
+            '<button id="btn-world-chat" type="button" class="btn btn-pink btn-sm">廣播</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card" style="display:flex;flex-direction:column;gap:8px;">' +
+          '<div class="c-cyan" style="font-size:13px;font-weight:900;">2️⃣ 離線戰況快照分享 / 匯入（含自動反擊）</div>' +
+          '<button id="btn-copy-snap" type="button" class="btn btn-primary btn-full">📋 複製戰況快照網址 / 代碼</button>' +
+          '<div style="display:flex;gap:6px;">' +
+            '<input id="import-snap-inp" type="text" placeholder="貼上好友傳來的快照網址或 #snap=..." style="flex:1;min-width:0;" />' +
+            '<button id="btn-import-snap" type="button" class="btn btn-emerald btn-sm">載入</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="card" style="border-color:rgba(245,158,11,0.45);display:flex;flex-direction:column;gap:6px;">' +
+          '<div class="c-amber" style="font-size:13px;font-weight:900;">3️⃣ 免費放到網路讓朋友點網址直接玩（1 分鐘）</div>' +
+          '<ol style="margin:0;padding-left:18px;font-size:11px;color:#cbd5e1;display:flex;flex-direction:column;gap:4px;">' +
+            '<li><b>最推薦（手機／電腦皆全螢幕）：</b>把本檔儲存並改名為 <b>index.html</b>，開啟免費的 <b>app.netlify.com/drop</b> 直接拖進去，立刻取得專屬公開網址！</li>' +
+            '<li><b>Google 協作平台：</b>開啟 <b>sites.google.com</b> → 建立空白網站 → 點「內嵌程式碼」→ 貼上全部 HTML 程式碼 → 拉滿版面按「發佈」。</li>' +
+          '</ol>' +
+        '</div>';
+      on('btn-copy-snap', 'click', function () {
+        copyText(buildSnapshotPayload());
+        toast('📋 已複製戰況快照！可直接傳給朋友', 'ok');
+      });
+      on('btn-import-snap', 'click', function () {
+        if (loadSnapshotString(el('import-snap-inp').value)) closeModal('modal-online');
+      });
+      on('btn-world-chat', 'click', function () {
+        var msg = (el('world-chat-inp').value || '').trim();
+        var p = getPlayer();
+        if (!msg || !p) return;
+        broadcastNet({ type: 'CHAT', fromIso: p.iso, fromName: (state.account ? state.account.name : p.name), text: msg });
+        addInbox({ kind: 'diplo', title: '📣 世界廣播：' + p.flag + ' ' + p.name, body: msg, isoA: p.iso, read: true });
+        toast('📣 已廣播：' + msg, 'ok');
+        el('world-chat-inp').value = '';
+      });
+      on('btn-host-room', 'click', function () { startPeerRoom(null); });
+      on('btn-join-room', 'click', function () {
+        var rid = (el('join-room-input').value || '').trim();
+        if (!rid) { toast('請輸入房主提供的房號！', 'warn'); return; }
+        startPeerRoom(rid);
+      });
+    }
+    function renderAccountModal() {
+      var acc = state.account || { name: '訪客', username: 'guest', avatar: '⚡' };
+      el('account-body').innerHTML =
+        '<div class="card" style="display:flex;align-items:center;gap:12px;">' +
+          '<span style="font-size:32px;">' + esc(acc.avatar) + '</span>' +
+          '<div><div style="font-size:15px;font-weight:900;">' + esc(acc.name) + '</div><div class="mono c-cyan" style="font-size:11px;">@' + esc(acc.username) + '</div></div></div>' +
+        '<button id="btn-acc-save" type="button" class="btn btn-emerald btn-full">💾 立即儲存戰局</button>' +
+        '<button id="btn-acc-repick" type="button" class="btn btn-primary btn-full">🌍 重新選擇國家</button>' +
+        '<button id="btn-acc-logout" type="button" class="btn btn-rose btn-full">🚪 切換帳號 / 登出</button>';
+      on('btn-acc-save', 'click', function () { saveGame(); toast('💾 已儲存目前戰局', 'ok'); });
+      on('btn-acc-repick', 'click', function () { closeModal('modal-account'); openSelectScreen(); });
+      on('btn-acc-logout', 'click', function () {
+        saveGame();
+        if (autoDayTimer) { clearInterval(autoDayTimer); autoDayTimer = null; }
+        closeModal('modal-account');
+        hideEl('game-shell');
+        hideEl('screen-select');
+        showEl('screen-login', 'flex');
+        renderLoginScreen();
+      });
+    }
+    function renderAll() {
+      renderTopHud();
+      renderLeftDock();
+      refreshMapColors();
+      if (state.selectedIso && !isHidden('target-drawer')) renderTargetDrawer();
+    }
+
+    /* ==================== 10. 多分頁同步 & 多人中繼 PeerJS ==================== */
+    function initBroadcast() {
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          bc = new BroadcastChannel(BC_NAME);
+          bc.onmessage = function (ev) { handleNetMsg(ev.data, null); };
+        }
+      } catch (e) {}
+    }
+    function broadcastNet(msg, skipConn) {
+      var payload = objCopy(msg);
+      if (!payload.mid) payload.mid = (state.account ? state.account.id : 'g') + '_' + Date.now() + '_' + Math.floor(Math.random() * 999999);
+      if (!payload.senderAcc) payload.senderAcc = state.account ? state.account.id : 'guest';
+      state.online.seenIds[payload.mid] = true;
+      try { if (bc && !skipConn) bc.postMessage(payload); } catch (e) {}
+      try {
+        for (var i = 0; i < state.online.conns.length; i++) {
+          var c = state.online.conns[i];
+          if (c && c.open && c !== skipConn) c.send(payload);
+        }
+      } catch (e) {}
+    }
+    function startPeerRoom(joinId) {
+      var setSt = function (s) { state.online.status = s; var n = el('net-status-txt'); if (n) n.textContent = s; };
+      setSt('正在載入 PeerJS 多人連線引擎...');
+      loadScript('https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js', function (ok) {
+        if (!ok || typeof Peer === 'undefined') {
+          setSt('無法連線 PeerJS（可改用戰況快照或同瀏覽器多分頁）');
+          toast('無法連線外部伺服器，可改用戰況快照分享', 'warn');
+          return;
+        }
+        try {
+          var roomCode = 'WWG-' + Math.floor(100000 + Math.random() * 899999);
+          var peer = new Peer(joinId ? undefined : roomCode);
+          state.online.peer = peer;
+          state.online.isHost = !joinId;
+          peer.on('open', function (id) {
+            if (joinId) {
+              var conn = peer.connect(joinId);
+              bindPeerConn(conn);
+              setSt('已連線至多人房間：' + joinId);
+              toast('📡 已連線好友房間：' + joinId, 'ok');
+            } else {
+              state.online.roomId = id;
+              copyText(id);
+              setSt('房號：' + id + '（已自動複製，傳給所有朋友加入！）');
+              toast('📡 已建立多人房並複製房號：' + id, 'ok');
+            }
+          });
+          peer.on('connection', function (conn) {
+            bindPeerConn(conn);
+            toast('📡 有新朋友加入多人房間！', 'ok');
+          });
+          peer.on('error', function () { setSt('連線異常，請確認房號或改用快照分享'); });
+        } catch (e) { setSt('連線建立失敗'); }
+      });
+    }
+    function bindPeerConn(conn) {
+      state.online.conns.push(conn);
+      conn.on('data', function (d) { handleNetMsg(d, conn); });
+      conn.on('open', function () {
+        if (state.playerIso) {
+          conn.send({
+            type: 'CLAIM_ISO',
+            mid: 'join_' + Date.now() + '_' + Math.random(),
+            senderAcc: state.account ? state.account.id : 'peer',
+            iso: state.playerIso,
+            owner: state.account ? state.account.id : 'peer'
+          });
+        }
+        if (state.online.isHost) {
+          conn.send({
+            type: 'SYNC_LOCKS',
+            mid: 'sync_' + Date.now() + '_' + Math.random(),
+            senderAcc: state.account ? state.account.id : 'host',
+            locks: getTakenMap()
+          });
+        }
+      });
+    }
+    function handleNetMsg(m, fromConn) {
+      if (!m || !m.type) return;
+      if (m.mid && state.online.seenIds[m.mid]) return;
+      if (m.mid) state.online.seenIds[m.mid] = true;
+      /* 房主負責中繼訊息給房內其他所有朋友 */
+      if (state.online.isHost && fromConn) {
+        broadcastNet(m, fromConn);
+      }
+      if (state.account && m.senderAcc === state.account.id) return;
+
+      if (m.type === 'CLAIM_ISO' && m.iso) {
+        state.online.remoteTaken[m.iso] = m.owner;
+        if (!isHidden('screen-select')) renderSelectGrid();
+      } else if (m.type === 'SYNC_LOCKS' && m.locks) {
+        var ks = Object.keys(m.locks);
+        for (var i = 0; i < ks.length; i++) state.online.remoteTaken[ks[i]] = m.locks[ks[i]];
+        if (!isHidden('screen-select')) renderSelectGrid();
+      } else if (m.type === 'ATTACK' && m.toIso === state.playerIso) {
+        var p = getPlayer(); if (!p) return;
+        var rawDmg = Number(m.dmg) || 50;
+        if (isSpecial(p.iso)) rawDmg = Math.round(rawDmg * 1.15);
+        p.hp = Math.max(0, p.hp - rawDmg);
+        setWar(p.iso, m.fromIso, true);
+        spawnArc(m.fromIso, p.iso, '#f43f5e', 2.6);
+        spawnBlast(p.iso, 'hit');
+        toast('🚨 遭連線好友 ' + ((state.nations[m.fromIso] || {}).name || m.fromIso) + ' 攻擊 -' + (Number(m.dmg) || 50) + ' HP！', 'err');
+        runAutoDefense(m.fromIso, m.mode === 'nuke' ? 'nuke' : 'missile');
+        renderAll();
+      } else if (m.type === 'OCCUPY' && m.toIso === state.playerIso) {
+        var pp = getPlayer(); if (!pp) return;
+        pp.occupiedBy = m.fromIso;
+        toast('⚠️ 我方被 ' + ((state.nations[m.fromIso] || {}).name || m.fromIso) + ' 佔領（可發動武裝革命光復）', 'err');
+        renderAll();
+      } else if (m.type === 'GIFT' && m.toIso === state.playerIso) {
+        var sd = state.nations[m.fromIso];
+        addInbox({ kind: 'gift', title: '🎁 好友贈武：來自 ' + (sd ? sd.flag + ' ' + sd.name : m.fromIso), body: m.note || '請於收件箱領取武器！', fromIso: m.fromIso, toIso: m.toIso, gift: m.gift || {}, claimed: false, read: false });
+        toast('📬 收到好友送來的軍武禮物！請至收件箱領取', 'ok');
+      } else if (m.type === 'TREATY_PROPOSAL' && m.toIso === state.playerIso) {
+        var fn = state.nations[m.fromIso];
+        addInbox({ kind: 'proposal', title: '🤝 簽約提案：' + (fn ? fn.flag + ' ' + fn.name : m.fromIso) + ' 提議「' + m.treatyName + '」', body: '須雙方同意才會生效。', fromIso: m.fromIso, treatyKey: m.treatyKey, resolved: false, read: false });
+        toast('📬 收到條約提案，請至收件箱回覆', 'info');
+      } else if (m.type === 'TREATY_ACCEPT' && m.toIso === state.playerIso) {
+        var pt = state.nations[m.fromIso];
+        if (pt) { pt.treaties[m.treatyKey] = true; toast('✅ ' + pt.name + ' 已同意簽約並生效！', 'ok'); renderAll(); }
+      } else if (m.type === 'BREAK_TREATY' && m.toIso === state.playerIso) {
+        var bt = state.nations[m.fromIso];
+        if (bt) {
+          bt.treaties[m.treatyKey] = false;
+          addInbox({ kind: 'diplo', title: '💔 破約通知：' + bt.flag + ' ' + bt.name + ' 撕毀「' + m.treatyName + '」', body: '條約已終止。', isoA: m.fromIso, isoB: m.toIso });
+          toast('💔 ' + bt.name + ' 已破除「' + m.treatyName + '」', 'warn');
+          renderAll();
+        }
+      } else if (m.type === 'CHAT') {
+        var cn = state.nations[m.fromIso];
+        var label = (cn ? cn.flag + ' ' + cn.name : '') + (m.fromName ? '（' + m.fromName + '）' : '');
+        addInbox({ kind: 'diplo', title: '📣 世界廣播：' + label, body: m.text || '', isoA: m.fromIso });
+        toast('📣 ' + (m.fromName || '好友') + '：' + (m.text || ''), 'info');
+      }
+    }
+
+    /* ==================== 11. 事件綁定與啟動 ==================== */
+    function bindEvents() {
+      on('btn-err-close', 'click', function () { hideEl('err-banner'); });
+      on('btn-clear-snap', 'click', function () {
+        try { history.replaceState(null, '', window.location.href.split('#')[0]); } catch (e) {}
+        hideEl('login-snap-notice');
+      });
+      on('login-search', 'input', renderLoginScreen);
+      on('btn-guest-login', 'click', function () { finishLogin({ id: 'guest_' + Date.now(), name: '訪客指揮官', username: 'guest', avatar: '⚡', isGuest: true }); });
+      on('btn-pin-cancel', 'click', function () { pendingPinAccount = null; hideEl('pin-prompt-box'); });
+      var verifyPin = function () {
+        if (!pendingPinAccount) return;
+        if (el('pin-prompt-input').value === pendingPinAccount.pin) finishLogin(pendingPinAccount);
+        else { el('pin-error-msg').textContent = '❌ PIN 碼不正確'; showEl('pin-error-msg', 'block'); sfx.play('err'); }
+      };
+      on('btn-pin-submit', 'click', verifyPin);
+      on('pin-prompt-input', 'keydown', function (ev) { if (ev.key === 'Enter') verifyPin(); });
+
+      on('btn-create-account', 'click', function () {
+        var name = (el('new-acc-name').value || '').trim();
+        var user = (el('new-acc-user').value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+        var pin = (el('new-acc-pin').value || '').trim();
+        hideEl('create-acc-err');
+        if (!name || !user) { el('create-acc-err').textContent = '請輸入暱稱與英數帳號代碼！'; showEl('create-acc-err', 'block'); return; }
+        var accs = getAccounts();
+        for (var i = 0; i < accs.length; i++) if (accs[i].username === user) { el('create-acc-err').textContent = '此帳號代碼已有人使用！'; showEl('create-acc-err', 'block'); return; }
+        var acc = { id: 'usr_' + Date.now(), name: name, username: user, avatar: selectedAvatar, pin: pin };
+        accs.unshift(acc); saveAccounts(accs);
+        el('new-acc-name').value = ''; el('new-acc-user').value = ''; el('new-acc-pin').value = '';
+        finishLogin(acc);
+      });
+
+      on('sel-search', 'input', renderSelectGrid);
+      on('sel-region', 'change', renderSelectGrid);
+      on('btn-back-login', 'click', function () { hideEl('screen-select'); showEl('screen-login', 'flex'); renderLoginScreen(); });
+      on('btn-reset-locks', 'click', function () { safeSetJSON(LS_LOCKED, {}); state.online.remoteTaken = {}; renderSelectGrid(); toast('已重設本機已選國家鎖定，197 國全部開放！', 'ok'); });
+      on('btn-resume-save', 'click', function () {
+        if (!state.account) return;
+        var sv = loadSave(state.account.id);
+        if (sv) { applySave(sv); enterGameShell(); toast('已載入上次存檔！', 'ok'); }
+      });
+
+      on('btn-open-find', 'click', function () { el('find-input').value = ''; renderFindModal(); openModal('modal-find'); setTimeout(function () { el('find-input').focus(); }, 60); });
+      on('find-input', 'input', renderFindModal);
+      on('btn-open-inbox', 'click', function () { renderInboxModal(); openModal('modal-inbox'); });
+      on('btn-claim-all-gifts', 'click', claimAllGifts);
+      on('btn-open-shop', 'click', function () { renderShopModal(); openModal('modal-shop'); });
+      on('btn-open-gift', 'click', function () { renderGiftHubModal(); openModal('modal-gift'); });
+      on('btn-open-war', 'click', function () { renderWarModal(); openModal('modal-war'); });
+      on('btn-open-un', 'click', function () { renderUNModal(); openModal('modal-un'); });
+      on('btn-open-autodef', 'click', function () { renderAutoDefModal(); openModal('modal-autodef'); });
+      on('btn-open-code', 'click', function () { el('code-input').value = ''; hideEl('code-result'); openModal('modal-code'); setTimeout(function () { el('code-input').focus(); }, 60); });
+      on('btn-code-submit', 'click', function () { redeemCode(el('code-input').value); });
+      on('code-input', 'keydown', function (ev) { if (ev.key === 'Enter') redeemCode(el('code-input').value); });
+      on('btn-open-online', 'click', function () { renderOnlineModal(); openModal('modal-online'); });
+      on('btn-open-account', 'click', function () { renderAccountModal(); openModal('modal-account'); });
+      on('btn-toggle-sfx', 'click', function () { sfx.enabled = !sfx.enabled; el('btn-toggle-sfx').textContent = sfx.enabled ? '🔊' : '🔇'; });
+
+      bindModalClosers(document);
+      qAll(document, '.inbox-flt-btn').forEach(function (b) { b.addEventListener('click', function () { state.inboxFilter = b.getAttribute('data-inbox-filter'); renderInboxModal(); }); });
+      qAll(document, '.shop-tab-btn').forEach(function (b) { b.addEventListener('click', function () { state.shopTab = b.getAttribute('data-shop-tab'); renderShopModal(); }); });
+
+      on('btn-toggle-left', 'click', function () {
+        if (isHidden('left-dock')) {
+          showEl('left-dock', 'flex');
+          if (window.innerWidth < 1024) { hideEl('target-drawer'); hideEl('target-backdrop'); }
+        } else hideEl('left-dock');
+      });
+      on('btn-close-left', 'click', function () { hideEl('left-dock'); });
+      on('btn-next-day', 'click', advanceDay);
+      on('btn-auto-day', 'click', function () {
+        var b = el('btn-auto-day');
+        if (autoDayTimer) { clearInterval(autoDayTimer); autoDayTimer = null; b.textContent = '自動: 關'; b.className = 'btn btn-sm'; }
+        else { autoDayTimer = setInterval(advanceDay, 6000); b.textContent = '自動: 開'; b.className = 'btn btn-emerald btn-sm'; }
+      });
+      on('btn-rest', 'click', doRest);
+      on('btn-reform-regime', 'click', function () { changeRegime(el('sel-new-regime').value, false); });
+      on('btn-revolution', 'click', function () { changeRegime(el('sel-new-regime').value, true); });
+
+      var closeTgt = function () {
+        state.selectedIso = null;
+        hideEl('target-drawer');
+        hideEl('target-backdrop');
+        refreshMapColors();
+      };
+      on('btn-close-target', 'click', closeTgt);
+      on('target-backdrop', 'click', closeTgt);
+      qAll(document, '.tab-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.tgtTab = b.getAttribute('data-tgt-tab');
+          sfx.play('click');
+          renderTargetDrawer();
+          var ct = el('tgt-tab-content'); if (ct) ct.scrollTop = 0;
+        });
+      });
+
+      on('btn-zoom-in', 'click', function () {
+        if (mapState.mode === 'd3' && mapState.d3Svg && mapState.d3Zoom) mapState.d3Svg.transition().duration(220).call(mapState.d3Zoom.scaleBy, 1.35);
+        else { mapState.scale = clamp(mapState.scale * 1.28, 0.8, 7); applySvgTransform(); }
+      });
+      on('btn-zoom-out', 'click', function () {
+        if (mapState.mode === 'd3' && mapState.d3Svg && mapState.d3Zoom) mapState.d3Svg.transition().duration(220).call(mapState.d3Zoom.scaleBy, 0.74);
+        else { mapState.scale = clamp(mapState.scale * 0.78, 0.8, 7); applySvgTransform(); }
+      });
+      on('btn-zoom-reset', 'click', function () {
+        if (mapState.mode === 'd3' && mapState.d3Svg && mapState.d3Zoom && typeof d3 !== 'undefined') mapState.d3Svg.transition().duration(300).call(mapState.d3Zoom.transform, d3.zoomIdentity);
+        else { mapState.tx = 0; mapState.ty = 0; mapState.scale = 1; applySvgTransform(); }
+      });
+    }
+
+    function bootApp() {
+      try {
+        initAllNations();
+        initBroadcast();
+        bindEvents();
+        renderAvatarPicker();
+        renderLoginScreen();
+        if (window.location.hash && window.location.hash.indexOf('#snap=') === 0) {
+          showEl('login-snap-notice', 'flex');
+        }
+        setInterval(function () { var c = el('hud-clock'); if (c) c.textContent = nowTime(); }, 1000);
+        var rz = null;
+        window.addEventListener('resize', function () {
+          if (rz) clearTimeout(rz);
+          rz = setTimeout(function () {
+            if (!isHidden('game-shell')) {
+              if (window.innerWidth >= 1024) showEl('left-dock', 'flex');
+              initWorldMap();
+            }
+          }, 300);
+        });
+      } catch (e) {
+        showErr(e && e.message ? e.message : String(e));
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
+    else bootApp();
+  })();
+  </script>
+</body>
+</html>
